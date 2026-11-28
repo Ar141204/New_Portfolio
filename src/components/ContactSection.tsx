@@ -64,6 +64,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [errorMailto, setErrorMailto] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<DeliveryReceipt | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const formColumnRef = useRef<HTMLDivElement>(null);
@@ -137,6 +138,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
     if (!prefilledTopic) return;
     setReceipt(null);
     setServerError(null);
+    setErrorMailto(null);
     setValues((prev) => ({
       ...prev,
       subject: prefilledTopic,
@@ -165,36 +167,57 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
 
     setErrors({});
     setServerError(null);
+    setErrorMailto(null);
     setIsSubmitting(true);
 
     const mailtoFallback = buildMailtoHref(PROFILE.email, values);
+    const requestPayload = JSON.stringify({
+      name: values.name,
+      email: values.email,
+      subject: values.subject,
+      message: values.message,
+      website: honeypot,
+    });
 
-    try {
+    type ContactApiResponse = {
+      ok?: boolean;
+      id?: string;
+      deliveredVia?: 'email' | 'inbox';
+      timestamp?: string;
+      error?: string;
+      fieldErrors?: ContactFormErrors;
+    };
+
+    const postInquiry = async () => {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: values.name,
-          email: values.email,
-          subject: values.subject,
-          message: values.message,
-          website: honeypot,
-        }),
+        body: requestPayload,
       });
+      const data = (await response
+        .json()
+        .catch(() => null)) as ContactApiResponse | null;
+      return { response, data };
+    };
 
-      const data = (await response.json().catch(() => null)) as {
-        ok?: boolean;
-        id?: string;
-        deliveredVia?: 'email' | 'inbox';
-        timestamp?: string;
-        error?: string;
-        fieldErrors?: ContactFormErrors;
-      } | null;
+    try {
+      let attempt = await postInquiry();
+      const isTransientProxyFailure =
+        [502, 503, 504].includes(attempt.response.status) ||
+        (attempt.data === null && attempt.response.status >= 500);
+
+      if (isTransientProxyFailure) {
+        await new Promise((resolve) => window.setTimeout(resolve, 900));
+        attempt = await postInquiry();
+      }
+
+      const { response, data } = attempt;
 
       if (!response.ok || !data?.ok) {
         if (data?.fieldErrors) {
           setErrors(data.fieldErrors);
         }
+        setErrorMailto(mailtoFallback);
         setServerError(
           data?.error ||
             'Could not send your message right now. You can use the direct email option on the right.'
@@ -214,6 +237,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
       setValues(INITIAL_VALUES);
       setHoneypot('');
     } catch {
+      setErrorMailto(mailtoFallback);
       setServerError(
         'Network error while sending your message. Please try again or copy my email directly.'
       );
@@ -470,10 +494,21 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                   {serverError && (
                     <div
                       role="alert"
-                      className="flex items-start gap-2.5 border-2 border-black bg-[#FCA311]/25 px-3.5 py-2.5 text-xs font-semibold text-black"
+                      data-testid="contact-server-error"
+                      className="flex flex-col gap-2 border-2 border-black bg-[#FCA311]/25 px-3.5 py-3 text-xs font-semibold text-black sm:flex-row sm:items-center sm:justify-between"
                     >
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#14213D]" />
-                      <span>{serverError}</span>
+                      <div className="flex items-start gap-2.5">
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#14213D]" />
+                        <span>{serverError}</span>
+                      </div>
+                      {errorMailto && (
+                        <a
+                          href={errorMailto}
+                          className="inline-flex shrink-0 items-center gap-1 border-2 border-black bg-white px-2.5 py-1 font-display text-[11px] uppercase tracking-wider text-black brutal-shadow-sm hover:bg-[#FCA311]"
+                        >
+                          <span>{t.contact.openMailCopy}</span>
+                        </a>
+                      )}
                     </div>
                   )}
 

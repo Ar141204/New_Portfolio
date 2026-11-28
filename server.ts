@@ -115,8 +115,26 @@ async function sendViaGmailSmtp(payload: {
 
 async function startServer() {
   const app = express();
+  app.set('trust proxy', 1);
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
+  app.use(
+    (
+      err: unknown,
+      req: Request,
+      res: Response,
+      next: (err?: unknown) => void
+    ) => {
+      if (err && req.path.startsWith('/api/')) {
+        res.status(400).json({
+          ok: false,
+          error: 'Invalid or oversized request payload.',
+        });
+        return;
+      }
+      next(err);
+    }
+  );
 
   app.get('/api/health', (_req: Request, res: Response) => {
     res.setHeader('Cache-Control', 'no-store');
