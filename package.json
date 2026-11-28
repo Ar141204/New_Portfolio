@@ -1,0 +1,40 @@
+{
+  "name": "abdul-rahman-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "vite build",
+    "start": "node server.ts",
+    "preview": "vite preview --port=3000 --host=0.0.0.0",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test src/utils/portfolioLogic.test.ts src/utils/cursorLogic.test.ts src/i18n/translations.test.ts src/utils/soundLogic.test.ts"
+  },
+  "dependencies": {
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/express": "^5.0.6",
+    "@types/howler": "^2.2.13",
+    "@types/nodemailer": "^8.0.2",
+    "canvas-confetti": "^1.9.4",
+    "express": "^5.3.0",
+    "howler": "^2.2.4",
+    "lucide-react": "^0.511.0",
+    "motion": "^12.12.1",
+    "nodemailer": "^10.6.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-github-calendar": "^5.0.9"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/node": "^22.15.18",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.4",
+    "@vitejs/plugin-react": "^4.5.0",
+    "tailwindcss": "^4.1.7",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

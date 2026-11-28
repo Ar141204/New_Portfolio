@@ -1,0 +1,506 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #000000;
+  --color-navy: #14213d;
+  --color-amber: #fca311;
+  --color-platinum: #e5e5e5;
+  --color-canvas: #ffffff;
+
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background-color: #ffffff;
+    color: #000000;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.015em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid #fca311;
+    outline-offset: 3px;
+  }
+}
+
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none !important;
+}
+
+/* Multilingual typography refinements for non-Latin scripts */
+:is(html[lang="ta"], html[lang="hi"], html[lang="ar"], html[lang="zh"], html[lang="ja"]) .font-display,
+:is(html[lang="ta"], html[lang="hi"], html[lang="ar"], html[lang="zh"], html[lang="ja"]) h1,
+:is(html[lang="ta"], html[lang="hi"], html[lang="ar"], html[lang="zh"], html[lang="ja"]) h2,
+:is(html[lang="ta"], html[lang="hi"], html[lang="ar"], html[lang="zh"], html[lang="ja"]) h3 {
+  font-family: var(--font-sans) !important;
+  letter-spacing: 0 !important;
+  line-height: 1.18;
+  font-weight: 800;
+}
+
+:is(html[lang="ta"], html[lang="hi"], html[lang="ar"], html[lang="zh"], html[lang="ja"]) .font-hand {
+  font-family: var(--font-sans) !important;
+  letter-spacing: 0 !important;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+:is(html[lang="ta"], html[lang="hi"], html[lang="ar"], html[lang="zh"], html[lang="ja"]) header nav a {
+  font-size: 0.96rem;
+}
+
+@media (min-width: 1024px) {
+  :is(html[lang="ta"], html[lang="hi"], html[lang="ar"], html[lang="zh"], html[lang="ja"]) header nav a {
+    font-size: 1.05rem;
+  }
+}
+
+html[lang="ta"] h1 {
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  line-height: 1.15;
+}
+
+html[lang="hi"] h1,
+html[lang="ar"] h1 {
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  line-height: 1.16;
+}
+
+/* Tactile paper & charcoal grain overlays (strict Coolors palette) */
+.bg-ink-paper {
+  background-color: #000000;
+  background-image:
+    radial-gradient(circle at 82% 28%, rgba(20, 33, 61, 0.72) 0%, rgba(0, 0, 0, 0) 58%),
+    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 0),
+    radial-gradient(rgba(229, 229, 229, 0.04) 1px, transparent 0);
+  background-size: 100% 100%, 26px 26px, 13px 13px;
+  background-position: 0 0, 0 0, 6px 6px;
+}
+
+.bg-navy-paper {
+  background-color: #14213d;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(0, 0, 0, 0.36) 0%, rgba(20, 33, 61, 0) 60%),
+    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 0);
+  background-size: 100% 100%, 22px 22px;
+}
+
+.bg-white-paper {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(rgba(20, 33, 61, 0.055) 1px, transparent 0),
+    linear-gradient(180deg, rgba(229, 229, 229, 0.24) 0%, rgba(255, 255, 255, 0) 28%);
+  background-size: 24px 24px, 100% 100%;
+}
+
+.bg-amber-paper {
+  background-color: #fca311;
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Neo-brutalist tactile hard shadows */
+.brutal-shadow-sm {
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.brutal-shadow {
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.brutal-shadow-lg {
+  box-shadow: 10px 10px 0px #000000;
+}
+
+.brutal-shadow-amber {
+  box-shadow: 5px 5px 0px #fca311;
+}
+
+.brutal-shadow-navy {
+  box-shadow: 6px 6px 0px #14213d;
+}
+
+.brutal-btn {
+  transition: box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.brutal-btn:hover {
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.brutal-btn:active {
+  box-shadow: 1px 1px 0px #000000;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-fast {
+  animation: marquee-scroll 13s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-fast-reverse {
+  animation: marquee-scroll-reverse 15s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .animate-marquee,
+.skills-marquee:hover .animate-marquee-fast,
+.skills-marquee:hover .animate-marquee-fast-reverse,
+.skills-marquee:focus-within .animate-marquee-fast,
+.skills-marquee:focus-within .animate-marquee-fast-reverse,
+.skills-marquee[data-paused="true"] .animate-marquee-fast,
+.skills-marquee[data-paused="true"] .animate-marquee-fast-reverse {
+  animation-play-state: paused;
+}
+
+/* Neo-brutalist styling for react-github-calendar tooltips & footer */
+.react-activity-calendar__tooltip {
+  border-radius: 0 !important;
+  border: 2px solid #FCA311;
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-sans);
+  font-size: 12px !important;
+  font-weight: 600;
+  padding: 0.35rem 0.6rem !important;
+  box-shadow: 3px 3px 0 #14213D;
+  z-index: 60;
+}
+
+.react-activity-calendar__tooltip .react-activity-calendar__tooltip-arrow {
+  fill: #000000 !important;
+}
+
+.github-heatmap-wrap .react-activity-calendar__footer {
+  margin-top: 0.9rem;
+  font-weight: 600;
+  color: #14213D;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-marquee-fast,
+  .animate-marquee-fast-reverse {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   ONE-PAGE RECRUITER RESUME PRINT STYLESHEET
+   ========================================================= */
+@page {
+  size: letter portrait;
+  margin: 0.38in 0.46in;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    font-size: 8.6pt !important;
+    line-height: 1.32 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .screen-portfolio,
+  .custom-cursor-layer,
+  nav,
+  footer {
+    display: none !important;
+  }
+
+  .print-resume {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+
+  .print-resume * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12pt;
+    padding-bottom: 7pt;
+    margin-bottom: 8pt;
+    border-bottom: 2.5pt solid #14213d;
+    position: relative;
+  }
+
+  .print-header::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2.5pt;
+    width: 96pt;
+    height: 2.5pt;
+    background: #fca311;
+  }
+
+  .print-name {
+    font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+    font-size: 21pt;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #000000;
+    margin: 0;
+  }
+
+  .print-role {
+    margin: 3pt 0 0;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #14213d;
+  }
+
+  .print-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.5pt;
+    font-size: 7.8pt;
+    line-height: 1.25;
+    color: #14213d;
+    text-align: right;
+  }
+
+  .print-contact a {
+    color: #000000;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .print-section {
+    margin-bottom: 8pt;
+  }
+
+  .print-section-title {
+    font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+    font-size: 10.5pt;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #14213d;
+    border-bottom: 1pt solid #d4d4d4;
+    padding-bottom: 2pt;
+    margin: 0 0 4.5pt;
+  }
+
+  .print-summary {
+    margin: 0;
+    font-size: 8.3pt;
+    line-height: 1.35;
+    color: #1a1a1a;
+  }
+
+  .print-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 5.5pt;
+  }
+
+  .print-stack-tight {
+    display: flex;
+    flex-direction: column;
+    gap: 4pt;
+  }
+
+  .print-item,
+  .print-project-card,
+  .print-edu-item,
+  .print-patent-box {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8pt;
+  }
+
+  .print-item-title {
+    font-size: 8.7pt;
+    font-weight: 700;
+    color: #000000;
+  }
+
+  .print-muted {
+    font-size: 8.4pt;
+    font-weight: 600;
+    color: #14213d;
+  }
+
+  .print-meta {
+    font-size: 7.6pt;
+    font-weight: 600;
+    color: #444444;
+    white-space: nowrap;
+  }
+
+  .print-bullets {
+    margin: 2pt 0 0;
+    padding-left: 12pt;
+    list-style-type: disc;
+  }
+
+  .print-bullets li {
+    margin: 1pt 0;
+    font-size: 8.1pt;
+    line-height: 1.3;
+    color: #1a1a1a;
+  }
+
+  .print-projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6pt 10pt;
+  }
+
+  .print-project-card {
+    border-left: 2pt solid #fca311;
+    padding-left: 6pt;
+  }
+
+  .print-project-desc {
+    margin: 1.5pt 0 2pt;
+    font-size: 7.8pt;
+    line-height: 1.28;
+    color: #1a1a1a;
+  }
+
+  .print-project-stack {
+    margin: 0;
+    font-size: 7.4pt;
+    line-height: 1.25;
+    color: #14213d;
+  }
+
+  .print-bottom-grid {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 12pt;
+    align-items: start;
+  }
+
+  .print-edu-sub {
+    margin: 1pt 0 0;
+    font-size: 7.8pt;
+    line-height: 1.28;
+    color: #222222;
+  }
+
+  .print-skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5pt;
+  }
+
+  .print-skill-row {
+    margin: 0;
+    font-size: 7.8pt;
+    line-height: 1.28;
+    color: #1a1a1a;
+  }
+
+  .print-patent-box {
+    border: 1pt solid #14213d;
+    border-left: 3pt solid #fca311;
+    background: #fafafa;
+    padding: 4pt 6pt;
+    margin-bottom: 4.5pt;
+  }
+
+  .print-patent-title {
+    margin: 0;
+    font-size: 8pt;
+    line-height: 1.25;
+    color: #000000;
+  }
+
+  .print-patent-desc {
+    margin: 1.5pt 0 0;
+    font-size: 7.5pt;
+    line-height: 1.25;
+    color: #222222;
+  }
+
+  .print-cred-list li {
+    font-size: 7.7pt;
+    line-height: 1.28;
+  }
+}
