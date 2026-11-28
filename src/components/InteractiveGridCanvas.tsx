@@ -68,7 +68,7 @@ export function InteractiveGridCanvas() {
           } else {
             ctx.beginPath();
             ctx.arc(x, y, 1.15, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(20, 33, 61, 0.13)';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.13)';
             ctx.fill();
           }
         }

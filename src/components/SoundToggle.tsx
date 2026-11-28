@@ -28,7 +28,7 @@ export function SoundToggle() {
       className={`brutal-btn inline-flex h-10 w-10 shrink-0 items-center justify-center border-2 border-black brutal-shadow-sm transition-colors ${
         soundEnabled
           ? 'bg-white text-black hover:bg-[#FCA311] hover:text-black'
-          : 'bg-[#14213D] text-[#E5E5E5] hover:bg-black hover:text-[#FCA311]'
+          : 'bg-black text-[#E5E5E5] hover:bg-[#141414] hover:text-[#FCA311]'
       }`}
     >
       {soundEnabled ? (

@@ -13,7 +13,9 @@ import {
   filterProjects,
 } from '../utils/portfolioLogic';
 import { getProjectSeoMeta, SECTION_SEO } from '../utils/seo';
+import { computeStaggerDelay } from '../utils/scrollRevealLogic';
 import { ProjectModal } from './ProjectModal';
+import { ScrollReveal } from './ScrollReveal';
 import {
   CurvedHandArrow,
   TornPaperEdge,
@@ -96,63 +98,67 @@ export function ProjectsSection({
 
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         {/* Section header + handwritten note + Kiki-style rectangular filter buttons with counts */}
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="font-hand text-2xl font-bold tracking-wide text-[#14213D]">
-              {t.projects.eyebrow}
-            </p>
-            <h2 className="mt-1 font-display text-5xl uppercase leading-[0.98] text-black sm:text-6xl lg:text-7xl">
-              {t.projects.heading}
-            </h2>
-            <p className="mt-3 max-w-xl text-base font-medium leading-relaxed text-black/85">
-              {t.projects.subtitle}
-            </p>
-          </div>
+        <ScrollReveal testId="reveal-projects-header">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="font-hand text-2xl font-bold tracking-wide text-black">
+                {t.projects.eyebrow}
+              </p>
+              <h2 className="mt-1 font-display text-5xl uppercase leading-[0.98] text-black sm:text-6xl lg:text-7xl">
+                {t.projects.heading}
+              </h2>
+              <p className="mt-3 max-w-xl text-base font-medium leading-relaxed text-black/85">
+                {t.projects.subtitle}
+              </p>
+            </div>
 
-          <div className="hidden items-center gap-2 lg:flex">
-            <p className="font-hand text-2xl font-bold leading-tight text-black">
-              {t.projects.noteTop}
-              <br />
-              {t.projects.noteBottom}
-            </p>
-            <CurvedHandArrow
-              color="currentColor"
-              className="h-12 w-12 text-black"
-            />
+            <div className="hidden items-center gap-2 lg:flex">
+              <p className="font-hand text-2xl font-bold leading-tight text-black">
+                {t.projects.noteTop}
+                <br />
+                {t.projects.noteBottom}
+              </p>
+              <CurvedHandArrow
+                color="currentColor"
+                className="h-12 w-12 text-black"
+              />
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Kiki-style hard-shadow rectangular category filter tabs with item counts */}
-        <div
-          role="tablist"
-          aria-label={t.projects.filterAriaLabel}
-          className="mt-8 flex flex-wrap items-center gap-3"
-        >
-          {CATEGORIES.map((category) => {
-            const count = filterProjects(PROJECTS, category).length;
-            const isSelected = selectedCategory === category;
-            return (
-              <motion.button
-                key={category}
-                role="tab"
-                type="button"
-                aria-selected={isSelected}
-                onClick={() => setSelectedCategory(category)}
-                whileHover={SPRING_BUTTON_HOVER}
-                whileTap={SPRING_BUTTON_TAP}
-                transition={SPRING_BUTTON_TRANSITION}
-                className={`brutal-btn inline-flex items-center gap-2 border-2 border-black px-4 py-2 font-hand text-xl font-bold tracking-wide brutal-shadow-sm ${
-                  isSelected
-                    ? 'bg-black text-[#FCA311]'
-                    : 'bg-white text-black hover:bg-[#14213D] hover:text-white'
-                }`}
-              >
-                <span>{t.projects.categories[category]}</span>
-                <span className="tabular-nums opacity-85">{count}</span>
-              </motion.button>
-            );
-          })}
-        </div>
+        <ScrollReveal delayMs={80} testId="reveal-projects-tabs">
+          <div
+            role="tablist"
+            aria-label={t.projects.filterAriaLabel}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
+            {CATEGORIES.map((category) => {
+              const count = filterProjects(PROJECTS, category).length;
+              const isSelected = selectedCategory === category;
+              return (
+                <motion.button
+                  key={category}
+                  role="tab"
+                  type="button"
+                  aria-selected={isSelected}
+                  onClick={() => setSelectedCategory(category)}
+                  whileHover={SPRING_BUTTON_HOVER}
+                  whileTap={SPRING_BUTTON_TAP}
+                  transition={SPRING_BUTTON_TRANSITION}
+                  className={`brutal-btn inline-flex items-center gap-2 border-2 border-black px-4 py-2 font-hand text-xl font-bold tracking-wide brutal-shadow-sm ${
+                    isSelected
+                      ? 'bg-black text-[#FCA311]'
+                      : 'bg-white text-black hover:bg-black hover:text-white'
+                  }`}
+                >
+                  <span>{t.projects.categories[category]}</span>
+                  <span className="tabular-nums opacity-85">{count}</span>
+                </motion.button>
+              );
+            })}
+          </div>
+        </ScrollReveal>
 
         {/* Tilted pure-white brutalist cards in a balanced 2x2 grid */}
         <motion.div
@@ -189,18 +195,24 @@ export function ProjectsSection({
                     content={projectSeo.applicationCategory}
                   />
                   <meta itemProp="url" content={projectSeo.path} />
-                  <div
-                    data-testid={`project-card-${project.id}`}
-                    className={`group flex w-full flex-col border-[2.5px] border-black bg-white p-6 text-black brutal-shadow transition-[transform,scale,rotate,translate,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:-translate-y-1.5 hover:scale-[1.025] hover:rotate-0 hover:border-[#FCA311] hover:shadow-[9px_9px_0_#000000] ${
-                      CARD_ROTATIONS[idx % CARD_ROTATIONS.length]
-                    }`}
+                  <ScrollReveal
+                    delayMs={computeStaggerDelay(idx, 85, 255)}
+                    disabled={selectedCategory !== 'All'}
+                    className="flex w-full"
+                    testId={`reveal-project-card-${project.id}`}
                   >
+                    <div
+                      data-testid={`project-card-${project.id}`}
+                      className={`group flex w-full flex-col border-[2.5px] border-black bg-white p-6 text-black brutal-shadow transition-[transform,scale,rotate,translate,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:-translate-y-1.5 hover:scale-[1.025] hover:rotate-0 hover:border-[#FCA311] hover:shadow-[9px_9px_0_#000000] ${
+                        CARD_ROTATIONS[idx % CARD_ROTATIONS.length]
+                      }`}
+                    >
                     {/* Visual frame */}
                     <button
                       type="button"
                       onClick={() => openProject(project)}
                       aria-label={`${t.projects.inspectCta}: ${project.title}`}
-                      className="relative mb-5 block aspect-[16/10] w-full overflow-hidden border-2 border-black bg-[#14213D] text-start transition-colors duration-300 group-hover:border-[#FCA311]"
+                      className="relative mb-5 block aspect-[16/10] w-full overflow-hidden border-2 border-black bg-black text-start transition-colors duration-300 group-hover:border-[#FCA311]"
                     >
                       <img
                         src={project.image}
@@ -210,20 +222,14 @@ export function ProjectsSection({
                       <span className="absolute start-2.5 top-2.5 border-2 border-black bg-[#FCA311] px-2.5 py-0.5 font-display text-xs uppercase tracking-wider text-black">
                         {project.index} · {project.year}
                       </span>
-                      <span
-                        className={`absolute end-2.5 top-2.5 border-2 border-black px-2.5 py-0.5 font-display text-xs uppercase tracking-wider ${
-                          project.statusBadge === 'IN DEVELOPMENT'
-                            ? 'bg-[#14213D] text-[#FCA311]'
-                            : 'bg-black text-[#FCA311]'
-                        }`}
-                      >
+                      <span className="absolute end-2.5 top-2.5 border-2 border-black bg-black px-2.5 py-0.5 font-display text-xs uppercase tracking-wider text-[#FCA311]">
                         {badgeLabel}
                       </span>
                     </button>
 
                     {/* Header */}
                     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#14213D]">
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-black/75">
                         {localized?.subtitle ?? project.subtitle}
                       </p>
                       <span
@@ -251,7 +257,7 @@ export function ProjectsSection({
                     <hr className="my-5 border-t-2 border-dashed border-[#E5E5E5] transition-colors duration-300 group-hover:border-[#FCA311]/55" />
 
                     {/* Handwritten takeaway quote + clean stack line */}
-                    <p className="font-hand text-[1.3rem] font-bold leading-snug text-[#14213D]">
+                    <p className="font-hand text-[1.3rem] font-bold leading-snug text-black">
                       &ldquo;{localized?.highlights[0] ?? project.highlights[0]}
                       &rdquo;
                     </p>
@@ -316,15 +322,15 @@ export function ProjectsSection({
                               {t.projects.viewSourceCta}
                             </span>
                             <WavyUnderline
-                              color="#14213D"
+                              color="#000000"
                               className="mt-0.5 w-24"
                             />
                           </motion.a>
                         ) : (
-                          <span className="inline-flex flex-col items-center font-hand text-lg font-bold tracking-wider text-[#14213D]">
+                          <span className="inline-flex flex-col items-center font-hand text-lg font-bold tracking-wider text-black">
                             <span>{t.projects.inDevelopment}</span>
                             <WavyUnderline
-                              color="#14213D"
+                              color="#000000"
                               className="mt-0.5 w-28"
                             />
                           </span>
@@ -332,6 +338,7 @@ export function ProjectsSection({
                       </div>
                     </div>
                   </div>
+                  </ScrollReveal>
                 </motion.article>
               );
             })}

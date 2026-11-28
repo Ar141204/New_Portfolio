@@ -48,6 +48,8 @@ import {
   SPRING_LINK_TRANSITION,
 } from '../utils/motionPresets';
 import { SECTION_SEO } from '../utils/seo';
+import { computeStaggerDelay } from '../utils/scrollRevealLogic';
+import { ScrollReveal } from './ScrollReveal';
 
 const SKILL_TAB_IDS: SkillGroupId[] = [
   'All',
@@ -157,97 +159,105 @@ export function SkillsCredentialsSection() {
 
   return (
     <>
-      {/* PART A: TECHNICAL TOOLKIT ON TEXTURED PRUSSIAN NAVY / OBSIDIAN BAND */}
+      {/* PART A: TECHNICAL TOOLKIT ON TEXTURED CHARCOAL INK PAPER BAND */}
       <section
         id="skills"
         itemScope
         itemType="https://schema.org/WebPageElement"
-        className="relative overflow-x-clip scroll-mt-24 bg-navy-paper text-white"
+        className="relative overflow-x-clip scroll-mt-24 bg-ink-paper text-white"
       >
         <meta itemProp="name" content={SECTION_SEO.skills.name} />
         <meta itemProp="description" content={SECTION_SEO.skills.description} />
         <TornPaperEdge fill="#FFFFFF" position="top" />
 
         <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8 lg:pt-24">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="font-hand text-2xl font-bold tracking-wide text-[#FCA311]">
-                {t.skills.eyebrow}
-              </p>
-              <h2 className="mt-1 font-display text-5xl uppercase leading-[0.98] text-white sm:text-6xl">
-                {t.skills.heading}
-              </h2>
-              <div className="mt-2">
-                <ScribbleUnderline color="#FCA311" className="w-48 sm:w-64" />
+          <ScrollReveal testId="reveal-skills-header">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <p className="font-hand text-2xl font-bold tracking-wide text-[#FCA311]">
+                  {t.skills.eyebrow}
+                </p>
+                <h2 className="mt-1 font-display text-5xl uppercase leading-[0.98] text-white sm:text-6xl">
+                  {t.skills.heading}
+                </h2>
+                <div className="mt-2">
+                  <ScribbleUnderline color="#FCA311" className="w-48 sm:w-64" />
+                </div>
               </div>
-            </div>
 
-            <p className="max-w-md text-sm leading-relaxed text-[#E5E5E5] sm:text-base">
-              {t.skills.subtitle}
-            </p>
-          </div>
+              <p className="max-w-md text-sm leading-relaxed text-[#E5E5E5] sm:text-base">
+                {t.skills.subtitle}
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
 
         {/* Fast-moving full-bleed technical competencies marquee */}
-        <SkillsMarquee
-          groups={SKILL_GROUPS}
-          highlightedSkill={highlightedSkill}
-          onSelectSkill={handleMarqueeSkillSelect}
-        />
+        <ScrollReveal delayMs={80} testId="reveal-skills-marquee">
+          <SkillsMarquee
+            groups={SKILL_GROUPS}
+            highlightedSkill={highlightedSkill}
+            onSelectSkill={handleMarqueeSkillSelect}
+          />
+        </ScrollReveal>
 
         <div className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pb-24">
           {/* Kiki-style rectangular filter tabs */}
-          <div
-            role="tablist"
-            aria-label={t.skills.filterAriaLabel}
-            className="flex flex-wrap items-center gap-3"
-          >
-            {SKILL_TAB_IDS.map((tabId) => {
-              const isSelected = selectedSkillGroup === tabId;
-              const count =
-                tabId === 'All'
-                  ? SKILL_GROUPS.length
-                  : SKILL_GROUPS.find((g) => g.id === tabId)?.items.length ?? 0;
-              return (
-                <motion.button
-                  key={tabId}
-                  role="tab"
-                  type="button"
-                  aria-selected={isSelected}
-                  onClick={() => {
-                    setSelectedSkillGroup(tabId);
-                    setHighlightedSkill(null);
-                  }}
-                  whileHover={SPRING_BUTTON_HOVER}
-                  whileTap={SPRING_BUTTON_TAP}
-                  transition={SPRING_BUTTON_TRANSITION}
-                  className={`brutal-btn inline-flex items-center gap-2 border-2 border-black px-4 py-2 font-hand text-xl font-bold tracking-wide brutal-shadow-sm ${
-                    isSelected
-                      ? 'bg-[#FCA311] text-black'
-                      : 'bg-white text-black hover:bg-[#E5E5E5]'
-                  }`}
-                >
-                  <span>{t.skills.tabs[tabId]}</span>
-                  <span className="tabular-nums opacity-80">{count}</span>
-                </motion.button>
-              );
-            })}
-          </div>
+          <ScrollReveal delayMs={100} testId="reveal-skills-tabs">
+            <div
+              role="tablist"
+              aria-label={t.skills.filterAriaLabel}
+              className="flex flex-wrap items-center gap-3"
+            >
+              {SKILL_TAB_IDS.map((tabId) => {
+                const isSelected = selectedSkillGroup === tabId;
+                const count =
+                  tabId === 'All'
+                    ? SKILL_GROUPS.length
+                    : SKILL_GROUPS.find((g) => g.id === tabId)?.items.length ?? 0;
+                return (
+                  <motion.button
+                    key={tabId}
+                    role="tab"
+                    type="button"
+                    aria-selected={isSelected}
+                    onClick={() => {
+                      setSelectedSkillGroup(tabId);
+                      setHighlightedSkill(null);
+                    }}
+                    whileHover={SPRING_BUTTON_HOVER}
+                    whileTap={SPRING_BUTTON_TAP}
+                    transition={SPRING_BUTTON_TRANSITION}
+                    className={`brutal-btn inline-flex items-center gap-2 border-2 border-black px-4 py-2 font-hand text-xl font-bold tracking-wide brutal-shadow-sm ${
+                      isSelected
+                        ? 'bg-[#FCA311] text-black'
+                        : 'bg-white text-black hover:bg-[#E5E5E5]'
+                    }`}
+                  >
+                    <span>{t.skills.tabs[tabId]}</span>
+                    <span className="tabular-nums opacity-80">{count}</span>
+                  </motion.button>
+                );
+              })}
+            </div>
+          </ScrollReveal>
 
           {/* Paper-clipped brutalist skill sheets */}
           <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2">
             {visibleSkillGroups.map((group, idx) => {
               const localizedGroup = t.skills.groups[group.id];
               return (
-                <motion.div
-                  layout
+                <ScrollReveal
                   key={group.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.28, delay: idx * 0.05 }}
-                  className="relative border-[2.5px] border-black bg-white p-6 pt-7 text-black brutal-shadow"
+                  delayMs={computeStaggerDelay(idx, 75, 240)}
+                  disabled={selectedSkillGroup !== 'All'}
+                  className="flex"
+                  testId={`reveal-skill-group-${group.id}`}
                 >
+                  <motion.div
+                    layout
+                    className="relative w-full border-[2.5px] border-black bg-white p-6 pt-7 text-black brutal-shadow"
+                  >
                   <TapeStrip
                     color="#FCA311"
                     className="absolute -top-2.5 end-6 rotate-2 border border-black"
@@ -255,14 +265,14 @@ export function SkillsCredentialsSection() {
 
                   <div className="flex items-baseline justify-between gap-4 border-b-2 border-dashed border-[#E5E5E5] pb-4">
                     <div>
-                      <span className="font-hand text-lg font-bold text-[#14213D]">
+                      <span className="font-hand text-lg font-bold text-black">
                         {t.skills.sheetLabel} {group.index}
                       </span>
                       <h3 className="font-display text-3xl uppercase leading-none text-black">
                         {localizedGroup?.title ?? group.title}
                       </h3>
                     </div>
-                    <span className="shrink-0 font-display text-lg text-[#14213D] tabular-nums">
+                    <span className="shrink-0 font-display text-lg text-black tabular-nums">
                       {group.items.length} {t.skills.toolsUnit}
                     </span>
                   </div>
@@ -288,16 +298,15 @@ export function SkillsCredentialsSection() {
                           }`}
                         >
                           <Check
-                            className={`h-4 w-4 shrink-0 stroke-[3] ${
-                              isHighlighted ? 'text-black' : 'text-[#14213D]'
-                            }`}
+                            className="h-4 w-4 shrink-0 stroke-[3] text-black"
                           />
                           <span>{skill}</span>
                         </li>
                       );
                     })}
                   </ul>
-                </motion.div>
+                  </motion.div>
+                </ScrollReveal>
               );
             })}
           </div>
@@ -328,63 +337,68 @@ export function SkillsCredentialsSection() {
         />
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           {/* Header with playful hand-drawn callout */}
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="font-hand text-2xl font-bold tracking-wide text-[#14213D]">
-                {t.credentials.eyebrow}
-              </p>
-              <h2 className="mt-1 font-display text-5xl uppercase leading-[0.98] text-black sm:text-6xl lg:text-7xl">
-                {t.credentials.heading}
-              </h2>
-            </div>
+          <ScrollReveal testId="reveal-credentials-header">
+            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="font-hand text-2xl font-bold tracking-wide text-black">
+                  {t.credentials.eyebrow}
+                </p>
+                <h2 className="mt-1 font-display text-5xl uppercase leading-[0.98] text-black sm:text-6xl lg:text-7xl">
+                  {t.credentials.heading}
+                </h2>
+              </div>
 
-            <div className="hidden items-center gap-2 md:flex">
-              <p className="font-hand text-2xl font-bold leading-tight text-black">
-                {t.credentials.noteTop}
-                <br />
-                {t.credentials.noteBottom}
-              </p>
-              <CurvedHandArrow
-                color="currentColor"
-                className="h-12 w-12 text-black"
-              />
+              <div className="hidden items-center gap-2 md:flex">
+                <p className="font-hand text-2xl font-bold leading-tight text-black">
+                  {t.credentials.noteTop}
+                  <br />
+                  {t.credentials.noteBottom}
+                </p>
+                <CurvedHandArrow
+                  color="currentColor"
+                  className="h-12 w-12 text-black"
+                />
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Kiki-style rectangular filter buttons with counts */}
-          <div
-            role="tablist"
-            aria-label={t.credentials.filterAriaLabel}
-            className="mt-8 flex flex-wrap items-center gap-3"
-          >
-            {DECK_CATEGORIES.map((category) => {
-              const count = filterCredentials(CREDENTIALS, category).length;
-              const isSelected = deckCategory === category;
-              return (
-                <motion.button
-                  key={category}
-                  role="tab"
-                  type="button"
-                  aria-selected={isSelected}
-                  onClick={() => handleSelectDeckCategory(category)}
-                  whileHover={SPRING_BUTTON_HOVER}
-                  whileTap={SPRING_BUTTON_TAP}
-                  transition={SPRING_BUTTON_TRANSITION}
-                  className={`brutal-btn inline-flex items-center gap-2 border-2 border-black px-4 py-2 font-hand text-xl font-bold tracking-wide brutal-shadow-sm ${
-                    isSelected
-                      ? 'bg-black text-[#FCA311]'
-                      : 'bg-white text-black hover:bg-[#14213D] hover:text-white'
-                  }`}
-                >
-                  <span>{t.credentials.categories[category]}</span>
-                  <span className="tabular-nums opacity-85">{count}</span>
-                </motion.button>
-              );
-            })}
-          </div>
+          <ScrollReveal delayMs={80} testId="reveal-credentials-tabs">
+            <div
+              role="tablist"
+              aria-label={t.credentials.filterAriaLabel}
+              className="mt-8 flex flex-wrap items-center gap-3"
+            >
+              {DECK_CATEGORIES.map((category) => {
+                const count = filterCredentials(CREDENTIALS, category).length;
+                const isSelected = deckCategory === category;
+                return (
+                  <motion.button
+                    key={category}
+                    role="tab"
+                    type="button"
+                    aria-selected={isSelected}
+                    onClick={() => handleSelectDeckCategory(category)}
+                    whileHover={SPRING_BUTTON_HOVER}
+                    whileTap={SPRING_BUTTON_TAP}
+                    transition={SPRING_BUTTON_TRANSITION}
+                    className={`brutal-btn inline-flex items-center gap-2 border-2 border-black px-4 py-2 font-hand text-xl font-bold tracking-wide brutal-shadow-sm ${
+                      isSelected
+                        ? 'bg-black text-[#FCA311]'
+                        : 'bg-white text-black hover:bg-black hover:text-white'
+                    }`}
+                  >
+                    <span>{t.credentials.categories[category]}</span>
+                    <span className="tabular-nums opacity-85">{count}</span>
+                  </motion.button>
+                );
+              })}
+            </div>
+          </ScrollReveal>
 
           {/* Stacked Fanned Card Deck + Flanking Prev/Next Controls */}
-          <div className="mt-12 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+          <ScrollReveal delayMs={120} testId="reveal-credentials-deck">
+            <div className="mt-12 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             {/* Left Prev Control (Desktop) */}
             <div className="hidden justify-center lg:col-span-2 lg:flex">
               <motion.button
@@ -450,7 +464,7 @@ export function SkillsCredentialsSection() {
                       className="relative flex min-h-[290px] flex-col justify-between border-[2.5px] border-black bg-white p-6 text-black brutal-shadow-lg sm:min-h-[300px] sm:p-9"
                     >
                       <div>
-                        <span className="inline-block border-2 border-black bg-[#14213D] px-2.5 py-0.5 font-display text-xs uppercase tracking-wider text-[#FCA311]">
+                        <span className="inline-block border-2 border-black bg-black px-2.5 py-0.5 font-display text-xs uppercase tracking-wider text-[#FCA311]">
                           {localizedCredential?.category ??
                             currentCredential.category}
                         </span>
@@ -500,7 +514,7 @@ export function SkillsCredentialsSection() {
                                   whileHover={SPRING_LINK_HOVER}
                                   whileTap={SPRING_LINK_TAP}
                                   transition={SPRING_LINK_TRANSITION}
-                                  className="inline-flex items-center gap-1 font-hand text-xl font-bold text-[#14213D] underline decoration-[#FCA311] decoration-2 underline-offset-4 hover:text-black"
+                                  className="inline-flex items-center gap-1 font-hand text-xl font-bold text-black underline decoration-[#FCA311] decoration-2 underline-offset-4 hover:text-black"
                                 >
                                   <span>{t.credentials.ipIndiaSearch}</span>
                                   <ArrowUpRight className="h-4 w-4" />
@@ -515,7 +529,7 @@ export function SkillsCredentialsSection() {
                                   whileHover={SPRING_LINK_HOVER}
                                   whileTap={SPRING_LINK_TAP}
                                   transition={SPRING_LINK_TRANSITION}
-                                  className="inline-flex items-center gap-1 font-hand text-xl font-bold text-[#14213D] underline decoration-[#FCA311] decoration-2 underline-offset-4 hover:text-black"
+                                  className="inline-flex items-center gap-1 font-hand text-xl font-bold text-black underline decoration-[#FCA311] decoration-2 underline-offset-4 hover:text-black"
                                 >
                                   <span>{t.credentials.verifyCredential}</span>
                                   <ArrowUpRight className="h-4 w-4" />
@@ -570,8 +584,10 @@ export function SkillsCredentialsSection() {
               </motion.button>
             </div>
           </div>
+          </ScrollReveal>
 
           {/* Mobile prev/next buttons + Kiki's signature Pause/Resume toggle */}
+          <ScrollReveal delayMs={160}>
           <div className="mt-8 flex flex-col items-center justify-center gap-4">
             <div className="flex items-center gap-3 lg:hidden">
               <motion.button
@@ -631,6 +647,7 @@ export function SkillsCredentialsSection() {
               )}
             </motion.button>
           </div>
+          </ScrollReveal>
         </div>
 
         {/* Bottom torn-paper transition into Contact backdrop */}
@@ -659,7 +676,7 @@ export function SkillsCredentialsSection() {
               onClick={(e) => e.stopPropagation()}
               className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border-[3px] border-black bg-white text-black brutal-shadow-lg"
             >
-              <div className="border-b-[3px] border-black bg-[#14213D] p-6 text-white sm:p-8">
+              <div className="border-b-[3px] border-black bg-ink-paper p-6 text-white sm:p-8">
                 <motion.button
                   type="button"
                   onClick={() => setActiveDossier(null)}
@@ -691,7 +708,7 @@ export function SkillsCredentialsSection() {
               <div className="p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-black bg-[#E5E5E5]/55 px-4 py-3">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#14213D]">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-black">
                       {t.credentials.dossier.filingAuthority}
                     </p>
                     <p className="text-sm font-semibold text-black">
@@ -713,7 +730,7 @@ export function SkillsCredentialsSection() {
                   >
                     {copiedPatentNo ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#14213D]" />
+                        <Check className="h-3.5 w-3.5 text-black" />
                         <span>
                           {t.credentials.dossier.copied}{' '}
                           {activeDossier.dossier.recordNumber}
@@ -721,7 +738,7 @@ export function SkillsCredentialsSection() {
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3.5 w-3.5 text-[#14213D]" />
+                        <Copy className="h-3.5 w-3.5 text-black" />
                         <span>
                           {t.credentials.dossier.copyAppNo}{' '}
                           {activeDossier.dossier.recordNumber}
@@ -732,7 +749,7 @@ export function SkillsCredentialsSection() {
                 </div>
 
                 <div className="mt-6">
-                  <h4 className="font-display text-lg uppercase tracking-wider text-[#14213D]">
+                  <h4 className="font-display text-lg uppercase tracking-wider text-black">
                     {t.credentials.dossier.technicalAbstract}
                   </h4>
                   <p className="mt-2 text-sm leading-relaxed text-black/85">
@@ -780,7 +797,7 @@ export function SkillsCredentialsSection() {
                     whileHover={SPRING_BUTTON_HOVER}
                     whileTap={SPRING_BUTTON_TAP}
                     transition={SPRING_BUTTON_TRANSITION}
-                    className="brutal-btn inline-flex items-center gap-2 border-2 border-black bg-[#14213D] px-5 py-2.5 font-display text-sm uppercase tracking-wider text-[#FCA311] brutal-shadow-sm"
+                    className="brutal-btn inline-flex items-center gap-2 border-2 border-black bg-black px-5 py-2.5 font-display text-sm uppercase tracking-wider text-[#FCA311] brutal-shadow-sm"
                   >
                     <span>{t.credentials.dossier.verifyPortalLabel}</span>
                     <ArrowUpRight className="h-4 w-4" />

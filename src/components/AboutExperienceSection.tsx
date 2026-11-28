@@ -15,6 +15,8 @@ import {
   SPRING_ROW_TAP,
 } from '../utils/motionPresets';
 import { SECTION_SEO } from '../utils/seo';
+import { computeStaggerDelay } from '../utils/scrollRevealLogic';
+import { ScrollReveal } from './ScrollReveal';
 
 export function AboutExperienceSection() {
   const { t } = useLanguage();
@@ -34,8 +36,8 @@ export function AboutExperienceSection() {
         <meta itemProp="name" content={SECTION_SEO.about.name} />
         <meta itemProp="description" content={SECTION_SEO.about.description} />
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="font-hand text-2xl font-bold tracking-wide text-[#14213D]">
+          <ScrollReveal className="lg:col-span-7" testId="reveal-about-header">
+            <p className="font-hand text-2xl font-bold tracking-wide text-black">
               {t.about.eyebrow}
             </p>
             <h2 className="mt-1 font-display text-5xl uppercase leading-[0.98] text-black sm:text-6xl">
@@ -44,50 +46,54 @@ export function AboutExperienceSection() {
                 {t.about.headingHighlight}
               </MarkerHighlight>
             </h2>
-          </div>
+          </ScrollReveal>
 
-          <div className="lg:col-span-5">
+          <ScrollReveal
+            delayMs={90}
+            className="lg:col-span-5"
+            testId="reveal-about-bio"
+          >
             <p className="text-base leading-relaxed text-black/80">
               {t.about.bio}
             </p>
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* 4 brutalist capability cards */}
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {ABOUT_PILLARS.map((pillar, idx) => {
-            const isNavy = idx % 2 === 1;
+            const isBlack = idx % 2 === 1;
             const localizedPillar = t.about.pillars[idx];
             return (
-              <motion.div
+              <ScrollReveal
                 key={pillar.index}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.35, delay: idx * 0.06 }}
-                className="flex flex-col border-2 border-black bg-white p-6 brutal-shadow-sm transition-transform duration-150 hover:-translate-y-1"
+                delayMs={computeStaggerDelay(idx, 75, 240)}
+                className="flex"
+                testId={`reveal-pillar-${pillar.index}`}
               >
-                <div className="flex items-center justify-between">
-                  <span
-                    className={`inline-flex h-10 w-10 items-center justify-center border-2 border-black font-display text-lg ${
-                      isNavy
-                        ? 'bg-[#14213D] text-[#FCA311]'
-                        : 'bg-[#FCA311] text-black'
-                    }`}
-                  >
-                    {pillar.index}
-                  </span>
-                  <span className="font-hand text-lg font-bold text-black/45">
-                    {t.about.pillarBadge}
-                  </span>
+                <div className="flex w-full flex-col border-2 border-black bg-white p-6 brutal-shadow-sm transition-transform duration-150 hover:-translate-y-1">
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`inline-flex h-10 w-10 items-center justify-center border-2 border-black font-display text-lg ${
+                        isBlack
+                          ? 'bg-black text-[#FCA311]'
+                          : 'bg-[#FCA311] text-black'
+                      }`}
+                    >
+                      {pillar.index}
+                    </span>
+                    <span className="font-hand text-lg font-bold text-black/45">
+                      {t.about.pillarBadge}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 font-display text-2xl uppercase leading-tight text-black">
+                    {localizedPillar?.title ?? pillar.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-black/80">
+                    {localizedPillar?.detail ?? pillar.detail}
+                  </p>
                 </div>
-                <h3 className="mt-5 font-display text-2xl uppercase leading-tight text-black">
-                  {localizedPillar?.title ?? pillar.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-black/80">
-                  {localizedPillar?.detail ?? pillar.detail}
-                </p>
-              </motion.div>
+              </ScrollReveal>
             );
           })}
         </div>
@@ -108,12 +114,14 @@ export function AboutExperienceSection() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left: Kiki-style numbered circular experience steps connected by dashed line */}
           <div className="lg:col-span-7">
-            <p className="font-hand text-2xl font-bold tracking-wide text-[#14213D]">
-              {t.experience.eyebrow}
-            </p>
-            <h2 className="mt-1 font-display text-5xl uppercase leading-[0.98] text-black sm:text-6xl">
-              {t.experience.heading}
-            </h2>
+            <ScrollReveal testId="reveal-experience-header">
+              <p className="font-hand text-2xl font-bold tracking-wide text-black">
+                {t.experience.eyebrow}
+              </p>
+              <h2 className="mt-1 font-display text-5xl uppercase leading-[0.98] text-black sm:text-6xl">
+                {t.experience.heading}
+              </h2>
+            </ScrollReveal>
 
             <div className="relative mt-10 space-y-6">
               {/* Vertical dashed ink line connecting the numbered markers */}
@@ -127,10 +135,12 @@ export function AboutExperienceSection() {
                 const localizedRole =
                   t.experience.roles[exp.id as ExperienceId];
                 return (
-                  <div
+                  <ScrollReveal
                     key={exp.id}
-                    className="relative flex flex-col gap-4 sm:flex-row sm:items-start"
+                    delayMs={computeStaggerDelay(idx, 85, 255)}
+                    testId={`reveal-experience-${exp.id}`}
                   >
+                    <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start">
                     {/* Circled Amber Step Marker */}
                     <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-black bg-[#FCA311] font-display text-lg text-black brutal-shadow-sm">
                       {idx + 1}
@@ -150,7 +160,7 @@ export function AboutExperienceSection() {
                         className="flex w-full items-start justify-between gap-4 p-5 text-start transition-colors hover:bg-[#E5E5E5]/40"
                       >
                         <div>
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold uppercase tracking-wider text-[#14213D]">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold uppercase tracking-wider text-black/75">
                             <span>{localizedRole?.period ?? exp.period}</span>
                             <span aria-hidden="true">·</span>
                             <span>{localizedRole?.mode ?? exp.mode}</span>
@@ -158,7 +168,7 @@ export function AboutExperienceSection() {
                           <h3 className="mt-1 font-display text-2xl uppercase leading-tight text-black">
                             {localizedRole?.role ?? exp.role}
                           </h3>
-                          <p className="mt-1 flex flex-wrap items-center gap-1.5 font-hand text-xl font-bold text-[#14213D]">
+                          <p className="mt-1 flex flex-wrap items-center gap-1.5 font-hand text-xl font-bold text-black">
                             <span>{exp.company}</span>
                             <span className="inline-flex items-center gap-0.5 text-base font-semibold text-black/60">
                               <MapPin className="h-3.5 w-3.5" />
@@ -200,7 +210,7 @@ export function AboutExperienceSection() {
                                     key={item}
                                     className="flex items-start gap-2.5 text-sm text-black/85"
                                   >
-                                    <Check className="mt-0.5 h-4 w-4 shrink-0 stroke-[3] text-[#14213D]" />
+                                    <Check className="mt-0.5 h-4 w-4 shrink-0 stroke-[3] text-black" />
                                     <span>{item}</span>
                                   </li>
                                 ))}
@@ -211,6 +221,7 @@ export function AboutExperienceSection() {
                       </AnimatePresence>
                     </div>
                   </div>
+                  </ScrollReveal>
                 );
               })}
             </div>
@@ -228,18 +239,19 @@ export function AboutExperienceSection() {
               itemProp="description"
               content={SECTION_SEO.education.description}
             />
+            <ScrollReveal delayMs={120} testId="reveal-education-card">
             <div className="relative border-[2.5px] border-black bg-[#E5E5E5]/55 p-6 pt-8 brutal-shadow md:rotate-[0.8deg]">
               <TapeStrip
-                color="#14213D"
+                color="#000000"
                 className="absolute -top-3 left-1/2 -translate-x-1/2 -rotate-1"
               />
 
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center border-2 border-black bg-[#14213D] text-[#FCA311]">
+                <span className="flex h-10 w-10 items-center justify-center border-2 border-black bg-black text-[#FCA311]">
                   <GraduationCap className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="font-hand text-xl font-bold leading-none text-[#14213D]">
+                  <p className="font-hand text-xl font-bold leading-none text-black">
                     {t.experience.educationEyebrow}
                   </p>
                   <h3 className="font-display text-3xl uppercase leading-none text-black">
@@ -258,7 +270,7 @@ export function AboutExperienceSection() {
                       className="border-2 border-black bg-white p-5 brutal-shadow-sm"
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#14213D]">
+                        <span className="text-xs font-bold uppercase tracking-wider text-black/75">
                           {edu.period}
                         </span>
                         <span className="border-2 border-black bg-[#FCA311] px-2.5 py-0.5 font-display text-sm uppercase text-black tabular-nums">
@@ -272,7 +284,7 @@ export function AboutExperienceSection() {
                       <p className="mt-1 text-sm font-semibold text-black/80">
                         {edu.institution}
                       </p>
-                      <p className="mt-0.5 font-hand text-lg font-bold text-[#14213D]">
+                      <p className="mt-0.5 font-hand text-lg font-bold text-black">
                         {edu.location}
                       </p>
                     </div>
@@ -280,6 +292,7 @@ export function AboutExperienceSection() {
                 })}
               </div>
             </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>

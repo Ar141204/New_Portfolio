@@ -72,7 +72,7 @@ export function ProjectModal({
             className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border-[3px] border-black bg-white text-black brutal-shadow-lg"
           >
             {/* Top image banner */}
-            <div className="relative aspect-[16/8.5] w-full overflow-hidden border-b-[3px] border-black bg-[#14213D]">
+            <div className="relative aspect-[16/8.5] w-full overflow-hidden border-b-[3px] border-black bg-black">
               <img
                 src={project.image}
                 alt={project.imageAlt}
@@ -96,7 +96,7 @@ export function ProjectModal({
             </div>
 
             <div className="p-6 sm:p-8">
-              <p className="font-hand text-2xl font-bold text-[#14213D]">
+              <p className="font-hand text-2xl font-bold text-black/75">
                 {localized?.subtitle ?? project.subtitle}
               </p>
               <h3
@@ -111,7 +111,7 @@ export function ProjectModal({
               </p>
 
               <div className="mt-6 border-2 border-black bg-[#E5E5E5]/55 p-5">
-                <h4 className="font-display text-lg uppercase tracking-wider text-[#14213D]">
+                <h4 className="font-display text-lg uppercase tracking-wider text-black">
                   {t.projects.modal.systemArchitecture}
                 </h4>
                 <p className="mt-2 text-sm leading-relaxed text-black/85">
@@ -153,7 +153,7 @@ export function ProjectModal({
                       key={item}
                       className="flex items-start gap-2.5 text-sm leading-relaxed text-black/85"
                     >
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 stroke-[3] text-[#14213D]" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 stroke-[3] text-black" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -166,7 +166,7 @@ export function ProjectModal({
                 </h4>
                 <p
                   dir="ltr"
-                  className="mt-2 text-sm font-semibold text-[#14213D]"
+                  className="mt-2 text-sm font-semibold text-black"
                 >
                   {project.stack.join(' · ')}
                 </p>
@@ -195,14 +195,14 @@ export function ProjectModal({
                     whileHover={SPRING_BUTTON_HOVER}
                     whileTap={SPRING_BUTTON_TAP}
                     transition={SPRING_BUTTON_TRANSITION}
-                    className="brutal-btn inline-flex items-center gap-2 border-2 border-black bg-[#14213D] px-5 py-3 font-display text-base uppercase tracking-wider text-white brutal-shadow-sm"
+                    className="brutal-btn inline-flex items-center gap-2 border-2 border-black bg-black px-5 py-3 font-display text-base uppercase tracking-wider text-white brutal-shadow-sm"
                   >
                     <Github className="h-4 w-4" />
                     <span>{t.projects.modal.sourceOnGithub}</span>
                   </motion.a>
                 ) : (
                   <>
-                    <span className="inline-flex items-center border-2 border-black bg-[#14213D] px-4 py-3 font-display text-sm uppercase tracking-wider text-[#FCA311]">
+                    <span className="inline-flex items-center border-2 border-black bg-black px-4 py-3 font-display text-sm uppercase tracking-wider text-[#FCA311]">
                       {statusBadgeLabel}
                     </span>
                     {onRequestDemo && (

@@ -96,15 +96,23 @@ function PortfolioShell() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Scroll to projects section when landing directly on /projects/<id>
+  // Scroll to projects section when landing directly on /projects/<id> or hash anchor
   useEffect(() => {
-    if (!activeProject) return;
-    const isProjectRoute = window.location.pathname
-      .toLowerCase()
-      .startsWith('/projects/');
-    if (isProjectRoute) {
-      const projectsEl = document.getElementById('projects');
-      projectsEl?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    if (activeProject) {
+      const isProjectRoute = window.location.pathname
+        .toLowerCase()
+        .startsWith('/projects/');
+      if (isProjectRoute) {
+        const projectsEl = document.getElementById('projects');
+        projectsEl?.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }
+      return;
+    }
+
+    const rawHash = window.location.hash.replace(/^#/, '');
+    if (rawHash) {
+      const targetEl = document.getElementById(rawHash);
+      targetEl?.scrollIntoView({ behavior: 'instant', block: 'start' });
     }
     // Only run once on initial deep link mount
     // eslint-disable-next-line react-hooks/exhaustive-deps

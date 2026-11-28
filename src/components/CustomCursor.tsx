@@ -24,7 +24,7 @@ const FOLLOWER_STYLES: Record<
     height: 18,
     rotate: 45,
     borderColor: '#FCA311',
-    backgroundColor: 'rgba(20, 33, 61, 0.14)',
+    backgroundColor: 'rgba(0, 0, 0, 0.14)',
     shadow: '3px 3px 0px #000000',
     badgeLabel: null,
   },
@@ -34,7 +34,7 @@ const FOLLOWER_STYLES: Record<
     rotate: -6,
     borderColor: '#000000',
     backgroundColor: 'rgba(252, 163, 17, 0.34)',
-    shadow: '4px 4px 0px #14213D',
+    shadow: '4px 4px 0px #000000',
     badgeLabel: 'GO',
   },
   button: {
@@ -42,7 +42,7 @@ const FOLLOWER_STYLES: Record<
     height: 50,
     rotate: 0,
     borderColor: '#000000',
-    backgroundColor: 'rgba(20, 33, 61, 0.24)',
+    backgroundColor: 'rgba(0, 0, 0, 0.24)',
     shadow: '5px 5px 0px #FCA311',
     badgeLabel: 'CLICK',
   },
@@ -214,7 +214,7 @@ export function CustomCursor() {
               transition={{ duration: 0.14 }}
               className={`absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap border-[2px] border-black px-1.5 py-0.5 font-display text-[10px] leading-none tracking-wider brutal-shadow-sm ${
                 variant === 'button'
-                  ? 'bg-[#14213D] text-[#FCA311]'
+                  ? 'bg-black text-[#FCA311]'
                   : 'bg-[#FCA311] text-black'
               }`}
             >
@@ -247,7 +247,7 @@ export function CustomCursor() {
               variant === 'button'
                 ? '#FFFFFF'
                 : variant === 'link'
-                  ? '#14213D'
+                  ? '#000000'
                   : '#FCA311'
             }
             stroke={variant === 'link' ? '#FCA311' : '#000000'}

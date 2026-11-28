@@ -83,7 +83,7 @@ export function BackToTopButton() {
           <span
             aria-hidden="true"
             dir="ltr"
-            className="hidden border-2 border-black bg-[#14213D] px-2 py-1.5 font-hand text-base font-bold leading-none text-[#FCA311] tabular-nums brutal-shadow-sm sm:inline-flex"
+            className="hidden border-2 border-black bg-black px-2 py-1.5 font-hand text-base font-bold leading-none text-[#FCA311] tabular-nums brutal-shadow-sm sm:inline-flex"
           >
             {scrollPercent}%
           </span>

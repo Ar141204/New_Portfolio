@@ -4,7 +4,7 @@ Interactive neo-brutalist portfolio for **Abdul Rahman M** (`AI Engineer & Full-
 
 ## Features
 
-- **Neo-Brutalist Editorial Design**: Sharp high-contrast layout (`#000000`, `#14213D`, `#FCA311`, `#E5E5E5`, `#FFFFFF`) with custom cursor interactions, torn-paper section transitions, and scroll progress tracking.
+- **Neo-Brutalist Editorial Design**: Sharp high-contrast layout (`#000000`, `#090909`, `#FCA311`, `#E5E5E5`, `#FFFFFF`) with custom cursor interactions, torn-paper section transitions, and scroll progress tracking.
 - **9-Language Support + RTL**: Instant switching across English, Tamil, Hindi, Spanish, French, German, Arabic (full RTL layout), Chinese, and Japanese with persisted language preference.
 - **Featured Engineering Builds**: Category-filterable project cards with reading time estimates, hover lift/border transitions, and full architectural case study modals.
 - **Skills, Live GitHub Activity & Credentials**: Interactive dual-row skills marquee, live GitHub contribution heatmap (`react-github-calendar`) with year filters, and a flickable credentials/patent deck with dossier inspection.

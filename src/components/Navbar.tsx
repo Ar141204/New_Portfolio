@@ -128,7 +128,7 @@ export function Navbar() {
               <span className="truncate font-hand text-xl font-bold tracking-wide text-black xl:text-2xl">
                 {PROFILE.shortName.toUpperCase()}
               </span>
-              <span className="truncate text-[9px] font-bold uppercase tracking-[0.12em] text-[#14213D] xl:text-[10px] xl:tracking-[0.18em]">
+              <span className="truncate text-[9px] font-bold uppercase tracking-[0.12em] text-black/75 xl:text-[10px] xl:tracking-[0.18em]">
                 {t.nav.subtitle}
               </span>
             </span>
@@ -183,14 +183,14 @@ export function Navbar() {
               transition={SPRING_BUTTON_TRANSITION}
               className={`brutal-btn hidden items-center gap-1 whitespace-nowrap border-2 border-black px-2.5 py-1.5 font-display text-xs uppercase tracking-wider brutal-shadow-sm transition-colors lg:inline-flex xl:gap-1.5 xl:px-3.5 xl:py-2 xl:text-sm ${
                 isContactActive
-                  ? 'bg-[#14213D] text-white'
+                  ? 'bg-black text-white'
                   : 'bg-[#FCA311] text-black'
               }`}
             >
               <span>{t.nav.ctaPrefix}</span>
               <span
                 className={`relative inline-flex h-5 min-w-[52px] items-center justify-center overflow-hidden px-0.5 text-center leading-none xl:h-6 xl:min-w-[66px] xl:px-1 ${
-                  isContactActive ? 'text-[#FCA311]' : 'text-[#14213D]'
+                  isContactActive ? 'text-[#FCA311]' : 'text-black'
                 }`}
               >
                 <AnimatePresence mode="wait" initial={false}>
@@ -264,7 +264,7 @@ export function Navbar() {
                   whileHover={SPRING_ROW_HOVER}
                   whileTap={SPRING_ROW_TAP}
                   transition={SPRING_LINK_TRANSITION}
-                  className="border-b border-dashed border-[#E5E5E5] py-2.5 font-hand text-2xl font-bold tracking-wider text-black transition-colors hover:text-[#14213D]"
+                  className="border-b border-dashed border-[#E5E5E5] py-2.5 font-hand text-2xl font-bold tracking-wider text-black transition-colors hover:text-black"
                 >
                   {link.label}
                 </motion.a>

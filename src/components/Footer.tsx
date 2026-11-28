@@ -10,6 +10,7 @@ import {
   SPRING_NAV_TAP,
 } from '../utils/motionPresets';
 import { TornPaperEdge } from './TactileMotifs';
+import { ScrollReveal } from './ScrollReveal';
 
 export function Footer() {
   const { t } = useLanguage();
@@ -27,6 +28,7 @@ export function Footer() {
       <TornPaperEdge fill="#FFFFFF" position="top" />
 
       <div className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:px-8">
+        <ScrollReveal testId="reveal-footer-main">
         <div className="flex flex-col items-start justify-between gap-8 border-b border-white/15 pb-8 md:flex-row md:items-center">
           <div>
             <div className="flex items-center gap-3">
@@ -80,7 +82,9 @@ export function Footer() {
             </motion.a>
           </div>
         </div>
+        </ScrollReveal>
 
+        <ScrollReveal delayMs={90} testId="reveal-footer-bottom">
         <div className="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-[#E5E5E5]/75 sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {PROFILE.name}.{' '}
@@ -101,6 +105,7 @@ export function Footer() {
             ))}
           </nav>
         </div>
+        </ScrollReveal>
       </div>
     </footer>
   );

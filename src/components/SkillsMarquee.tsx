@@ -76,8 +76,8 @@ function MarqueeTrack({
                     ? 'text-[#FCA311] underline decoration-[#FCA311] decoration-2 underline-offset-4'
                     : 'text-white hover:text-[#FCA311] hover:underline hover:decoration-[#FCA311] hover:decoration-2 hover:underline-offset-4'
                   : isHighlighted
-                    ? 'text-[#14213D] underline decoration-[#14213D] decoration-2 underline-offset-4'
-                    : 'text-black hover:text-[#14213D] hover:underline hover:decoration-[#14213D] hover:decoration-2 hover:underline-offset-4'
+                    ? 'text-black underline decoration-black decoration-2 underline-offset-4'
+                    : 'text-black hover:text-black hover:underline hover:decoration-black hover:decoration-2 hover:underline-offset-4'
               }`}
             >
               {item.label}
@@ -85,7 +85,7 @@ function MarqueeTrack({
             <span
               aria-hidden="true"
               className={`mx-5 select-none font-hand text-2xl font-bold leading-none sm:mx-6 ${
-                isObsidian ? 'text-[#FCA311]' : 'text-[#14213D]'
+                isObsidian ? 'text-[#FCA311]' : 'text-black'
               }`}
             >
               ✦

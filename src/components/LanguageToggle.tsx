@@ -96,7 +96,7 @@ export function LanguageToggle() {
         transition={SPRING_BUTTON_TRANSITION}
         className={`brutal-btn inline-flex h-10 items-center gap-1.5 border-2 border-black px-2.5 font-display text-xs uppercase tracking-wider brutal-shadow-sm transition-colors sm:px-3 sm:text-sm ${
           open
-            ? 'bg-[#14213D] text-[#FCA311]'
+            ? 'bg-black text-[#FCA311]'
             : 'bg-white text-black hover:bg-[#FCA311] hover:text-black'
         }`}
       >
@@ -122,7 +122,7 @@ export function LanguageToggle() {
             transition={{ duration: 0.1 }}
             className="absolute end-0 top-[calc(100%+8px)] z-50 w-56 border-[2.5px] border-black bg-white p-1.5 text-black brutal-shadow"
           >
-            <div className="border-b-2 border-dashed border-[#E5E5E5] px-2.5 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#14213D]">
+            <div className="border-b-2 border-dashed border-[#E5E5E5] px-2.5 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-black/75">
               {t.nav.languageMenuLabel}
             </div>
 
@@ -152,7 +152,7 @@ export function LanguageToggle() {
                         className={`inline-flex h-6 w-8 shrink-0 items-center justify-center border border-black font-display text-[11px] uppercase tracking-wider ${
                           isSelected
                             ? 'bg-black text-[#FCA311]'
-                            : 'bg-[#14213D] text-white'
+                            : 'bg-[#141414] text-white'
                         }`}
                       >
                         {lang.shortCode}

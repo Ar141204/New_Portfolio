@@ -12,6 +12,7 @@ import {
   type ContributionYearOption,
 } from '../utils/portfolioLogic';
 import { TapeStrip } from './TactileMotifs';
+import { ScrollReveal } from './ScrollReveal';
 import {
   SPRING_BUTTON_HOVER,
   SPRING_BUTTON_TAP,
@@ -22,7 +23,7 @@ import {
 } from '../utils/motionPresets';
 
 const HEATMAP_THEME = {
-  light: ['#E5E5E5', '#FDE2B3', '#FDC362', '#FCA311', '#14213D'],
+  light: ['#E5E5E5', '#FDE2B3', '#FDC362', '#FCA311', '#000000'],
 };
 
 const YEAR_OPTIONS = getAvailableContributionYears(new Date().getFullYear(), 1);
@@ -34,14 +35,11 @@ export function GitHubActivityCard() {
   const username = extractGitHubUsername(PROFILE.githubUrl);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.3 }}
-      data-testid="github-activity-card"
-      className="relative mt-10 border-[2.5px] border-black bg-white p-6 pt-7 text-black brutal-shadow sm:p-8 sm:pt-8"
-    >
+    <ScrollReveal testId="reveal-github-activity">
+      <div
+        data-testid="github-activity-card"
+        className="relative mt-10 border-[2.5px] border-black bg-white p-6 pt-7 text-black brutal-shadow sm:p-8 sm:pt-8"
+      >
       <TapeStrip
         color="#FCA311"
         className="absolute -top-2.5 start-8 -rotate-2 border border-black"
@@ -51,7 +49,7 @@ export function GitHubActivityCard() {
       <div className="flex flex-col gap-5 border-b-2 border-dashed border-[#E5E5E5] pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="font-hand text-lg font-bold text-[#14213D]">
+            <span className="font-hand text-lg font-bold text-black">
               {t.github.eyebrow}
             </span>
             <span aria-hidden="true" className="text-black/40">
@@ -65,7 +63,7 @@ export function GitHubActivityCard() {
               whileHover={SPRING_LINK_HOVER}
               whileTap={SPRING_LINK_TAP}
               transition={SPRING_LINK_TRANSITION}
-              className="inline-flex items-center gap-1 font-hand text-lg font-bold text-[#14213D] underline decoration-[#FCA311] decoration-2 underline-offset-4 transition-colors hover:text-black"
+              className="inline-flex items-center gap-1 font-hand text-lg font-bold text-black underline decoration-[#FCA311] decoration-2 underline-offset-4 transition-colors hover:text-black"
             >
               <Github className="h-4 w-4" />
               <span>@{username}</span>
@@ -103,7 +101,7 @@ export function GitHubActivityCard() {
                 className={`brutal-btn border-2 border-black px-3 py-1.5 font-display text-xs uppercase tracking-wider brutal-shadow-sm ${
                   isSelected
                     ? 'bg-[#FCA311] text-black'
-                    : 'bg-white text-black hover:bg-[#14213D] hover:text-white'
+                    : 'bg-white text-black hover:bg-black hover:text-white'
                 }`}
               >
                 {label}
@@ -147,6 +145,7 @@ export function GitHubActivityCard() {
           errorMessage={t.github.errorMessage}
         />
       </div>
-    </motion.div>
+      </div>
+    </ScrollReveal>
   );
 }

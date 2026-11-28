@@ -34,9 +34,10 @@ import {
   SPRING_LINK_TRANSITION,
 } from '../utils/motionPresets';
 import { TapeStrip } from './TactileMotifs';
+import { ScrollReveal } from './ScrollReveal';
 import { SECTION_SEO } from '../utils/seo';
 
-const CONFETTI_COLORS = ['#FCA311', '#14213D', '#000000', '#E5E5E5', '#FFFFFF'];
+const CONFETTI_COLORS = ['#FCA311', '#141414', '#000000', '#E5E5E5', '#FFFFFF'];
 
 const INITIAL_VALUES: ContactFormValues = {
   name: '',
@@ -258,6 +259,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
       <meta itemProp="description" content={SECTION_SEO.contact.description} />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Signature Kiki giant framed brutalist container */}
+        <ScrollReveal testId="reveal-contact-frame">
         <div className="border-[3px] border-black bg-white p-6 brutal-shadow-lg sm:p-10 lg:p-14">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             {/* Left column: Hand-drawn icon + bold headline + validated direct contact form */}
@@ -267,7 +269,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                 <span className="inline-flex h-12 w-12 -rotate-3 items-center justify-center border-2 border-black bg-[#FCA311] brutal-shadow-sm">
                   <Mail className="h-6 w-6 stroke-[2.2] text-black" />
                 </span>
-                <span className="font-hand text-2xl font-bold text-[#14213D]">
+                <span className="font-hand text-2xl font-bold text-black">
                   {t.contact.eyebrow}
                 </span>
               </div>
@@ -308,7 +310,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                       </p>
                       <p
                         dir="ltr"
-                        className="mt-2 font-mono text-xs font-bold uppercase tracking-wider text-[#14213D]"
+                        className="mt-2 font-mono text-xs font-bold uppercase tracking-wider text-black"
                       >
                         REF: {receipt.id}
                       </p>
@@ -322,7 +324,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                       whileHover={SPRING_BUTTON_HOVER}
                       whileTap={SPRING_BUTTON_TAP}
                       transition={SPRING_BUTTON_TRANSITION}
-                      className="brutal-btn inline-flex items-center gap-2 border-2 border-black bg-[#14213D] px-5 py-2.5 font-display text-sm uppercase tracking-wider text-[#FCA311] brutal-shadow-sm"
+                      className="brutal-btn inline-flex items-center gap-2 border-2 border-black bg-black px-5 py-2.5 font-display text-sm uppercase tracking-wider text-[#FCA311] brutal-shadow-sm"
                     >
                       <RotateCcw className="h-4 w-4" />
                       <span>{t.contact.sendAnother}</span>
@@ -333,7 +335,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                       whileHover={SPRING_LINK_HOVER}
                       whileTap={SPRING_LINK_TAP}
                       transition={SPRING_LINK_TRANSITION}
-                      className="inline-block font-hand text-xl font-bold text-[#14213D] underline decoration-[#FCA311] decoration-2 underline-offset-4 hover:text-black"
+                      className="inline-block font-hand text-xl font-bold text-black underline decoration-[#FCA311] decoration-2 underline-offset-4 hover:text-black"
                     >
                       {t.contact.openMailCopy}
                     </motion.a>
@@ -388,7 +390,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                       {errors.name && (
                         <p
                           role="alert"
-                          className="mt-1 text-xs font-semibold text-[#14213D]"
+                          className="mt-1 text-xs font-semibold text-black"
                         >
                           {errors.name}
                         </p>
@@ -427,7 +429,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                       {errors.email && (
                         <p
                           role="alert"
-                          className="mt-1 text-xs font-semibold text-[#14213D]"
+                          className="mt-1 text-xs font-semibold text-black"
                         >
                           {errors.email}
                         </p>
@@ -489,7 +491,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                     {errors.message && (
                       <p
                         role="alert"
-                        className="mt-1 text-xs font-semibold text-[#14213D]"
+                        className="mt-1 text-xs font-semibold text-black"
                       >
                         {errors.message}
                       </p>
@@ -503,7 +505,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                       className="flex flex-col gap-2 border-2 border-black bg-[#FCA311]/25 px-3.5 py-3 text-xs font-semibold text-black sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="flex items-start gap-2.5">
-                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#14213D]" />
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-black" />
                         <span>{serverError}</span>
                       </div>
                       {errorMailto && (
@@ -524,7 +526,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                       whileHover={isSubmitting ? undefined : SPRING_BUTTON_HOVER}
                       whileTap={isSubmitting ? undefined : SPRING_BUTTON_TAP}
                       transition={SPRING_BUTTON_TRANSITION}
-                      className="brutal-btn inline-flex items-center gap-2 border-2 border-black bg-[#14213D] px-6 py-3 font-display text-base uppercase tracking-wider text-[#FCA311] brutal-shadow-sm disabled:opacity-60"
+                      className="brutal-btn inline-flex items-center gap-2 border-2 border-black bg-black px-6 py-3 font-display text-base uppercase tracking-wider text-[#FCA311] brutal-shadow-sm disabled:opacity-60"
                     >
                       {isSubmitting ? (
                         <>
@@ -545,6 +547,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
 
             {/* Right column: Iconic Kiki taped amber sticky-note card */}
             <div className="lg:col-span-5 lg:pt-2">
+              <ScrollReveal delayMs={140} testId="reveal-contact-card">
               <div className="relative border-[2.5px] border-black bg-[#FCA311] p-7 pt-9 text-black brutal-shadow md:rotate-[1.2deg]">
                 <TapeStrip
                   color="#000000"
@@ -576,7 +579,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                     <span dir="ltr" className="truncate">
                       {PROFILE.email}
                     </span>
-                    <span className="inline-flex shrink-0 items-center gap-1 text-[#14213D]">
+                    <span className="inline-flex shrink-0 items-center gap-1 text-black">
                       {copiedEmail ? (
                         <>
                           <Check className="h-4 w-4" />
@@ -634,7 +637,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                     whileHover={SPRING_BUTTON_HOVER}
                     whileTap={SPRING_BUTTON_TAP}
                     transition={SPRING_BUTTON_TRANSITION}
-                    className="brutal-btn flex items-center justify-between border-2 border-black bg-[#14213D] px-3.5 py-2.5 text-sm font-bold text-white brutal-shadow-sm"
+                    className="brutal-btn flex items-center justify-between border-2 border-black bg-black px-3.5 py-2.5 text-sm font-bold text-white brutal-shadow-sm"
                   >
                     <span className="inline-flex items-center gap-2">
                       <FileText className="h-4 w-4 text-[#FCA311]" />
@@ -644,9 +647,11 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                   </motion.a>
                 </div>
               </div>
+              </ScrollReveal>
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

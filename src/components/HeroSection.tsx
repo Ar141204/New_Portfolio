@@ -131,7 +131,7 @@ export function HeroSection() {
                 whileHover={SPRING_BUTTON_HOVER}
                 whileTap={SPRING_BUTTON_TAP}
                 transition={SPRING_BUTTON_TRANSITION}
-                className="inline-flex items-center gap-2 border-2 border-white/80 bg-[#14213D] px-5 py-3 font-display text-lg uppercase tracking-wider text-white transition-colors hover:border-[#FCA311] hover:bg-black hover:text-[#FCA311]"
+                className="inline-flex items-center gap-2 border-2 border-white/80 bg-[#121212] px-5 py-3 font-display text-lg uppercase tracking-wider text-white transition-colors hover:border-[#FCA311] hover:bg-black hover:text-[#FCA311]"
               >
                 <span>{t.hero.resumeCta}</span>
                 <ExternalLink className="h-4 w-4" />
@@ -146,14 +146,14 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="relative mx-auto w-full max-w-[310px] pe-3 pb-3 lg:col-span-5 lg:ms-auto lg:me-0 lg:max-w-[356px]"
           >
-            {/* Structured Prussian Navy & Amber offset backing slab */}
+            {/* Structured Charcoal & Amber offset backing slab */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 start-3 top-3 border-2 border-[#FCA311] bg-[#14213D]"
+              className="absolute inset-0 start-3 top-3 border-2 border-[#FCA311] bg-[#121212]"
             />
 
             {/* Main architectural portrait frame */}
-            <div className="group relative border-[3px] border-white bg-[#14213D]">
+            <div className="group relative border-[3px] border-white bg-[#121212]">
               <TapeStrip
                 color="#FCA311"
                 className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 -rotate-2 border border-black"
@@ -178,7 +178,7 @@ export function HeroSection() {
                   <p className="font-display text-2xl uppercase leading-none tracking-wide text-black">
                     {PROFILE.name}
                   </p>
-                  <p className="mt-0.5 font-hand text-xl font-bold leading-tight text-[#14213D]">
+                  <p className="mt-0.5 font-hand text-xl font-bold leading-tight text-black/85">
                     {t.hero.role}
                   </p>
                 </div>
@@ -196,7 +196,7 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.24 }}
           data-testid="hero-metrics-ledger"
-          className="mt-8 grid grid-cols-2 border-2 border-white/20 bg-[#14213D]/65 sm:grid-cols-4"
+          className="mt-8 grid grid-cols-2 border-2 border-white/20 bg-[#121212]/90 sm:grid-cols-4"
         >
           {HERO_METRICS.map((metric, idx) => (
             <motion.a
@@ -205,7 +205,7 @@ export function HeroSection() {
               whileHover={SPRING_SUBTLE_HOVER}
               whileTap={SPRING_SUBTLE_TAP}
               transition={SPRING_LINK_TRANSITION}
-              className={`group block px-4 py-3.5 transition-colors hover:bg-[#14213D] focus-visible:bg-[#14213D] sm:px-5 sm:py-4 ${
+              className={`group block px-4 py-3.5 transition-colors hover:bg-black focus-visible:bg-black sm:px-5 sm:py-4 ${
                 idx >= 2 ? 'border-t border-white/15 sm:border-t-0' : ''
               } ${idx % 2 === 1 ? 'border-s border-white/15' : ''} ${
                 idx > 0 ? 'sm:border-s sm:border-white/15' : ''
