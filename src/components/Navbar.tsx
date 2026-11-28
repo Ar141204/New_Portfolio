@@ -18,7 +18,6 @@ import {
 } from '../utils/motionPresets';
 import { LanguageToggle } from './LanguageToggle';
 import { SoundToggle } from './SoundToggle';
-import { ThemeToggle } from './ThemeToggle';
 
 const TRACKED_SECTION_IDS = [
   'projects',
@@ -111,34 +110,34 @@ export function Navbar() {
         scrolled ? 'shadow-md' : ''
       }`}
     >
-      <div className="bg-[var(--theme-nav-bg)] transition-colors duration-200">
-        <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
-          {/* Zone 1: Brand mark */}
+      <div className="bg-white">
+        <div className="flex h-[74px] w-full items-center justify-between gap-2 px-3 sm:px-5 lg:gap-2 lg:px-4 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:items-center xl:gap-4 xl:px-8">
+          {/* Zone 1: Brand mark pinned to left corner */}
           <motion.a
             href="#top"
             onClick={() => setActiveSection('')}
             whileHover={SPRING_SUBTLE_HOVER}
             whileTap={SPRING_SUBTLE_TAP}
             transition={SPRING_LINK_TRANSITION}
-            className="group flex max-md:min-w-0 max-md:shrink md:shrink-0 items-center gap-2 text-[var(--theme-nav-text)] focus-visible:outline-none sm:gap-3"
+            className="group flex min-w-0 shrink items-center gap-2 justify-self-start text-black focus-visible:outline-none sm:gap-2.5 lg:shrink-0 xl:gap-3"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-[var(--theme-border)] bg-[#FCA311] font-display text-lg tracking-wider text-black brutal-shadow-sm transition-transform duration-150 group-hover:-rotate-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-black bg-[#FCA311] font-display text-lg tracking-wider text-black brutal-shadow-sm transition-transform duration-150 group-hover:-rotate-3">
               AR
             </span>
             <span className="flex min-w-0 flex-col leading-none">
-              <span className="truncate font-hand text-xl font-bold tracking-wide text-[var(--theme-nav-text)] sm:text-2xl">
+              <span className="truncate font-hand text-xl font-bold tracking-wide text-black xl:text-2xl">
                 {PROFILE.shortName.toUpperCase()}
               </span>
-              <span className="truncate text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--theme-nav-accent-text)] sm:text-[10px] sm:tracking-[0.18em]">
+              <span className="truncate text-[9px] font-bold uppercase tracking-[0.12em] text-[#14213D] xl:text-[10px] xl:tracking-[0.18em]">
                 {t.nav.subtitle}
               </span>
             </span>
           </motion.a>
 
-          {/* Zone 2: Single-line handwritten navigation links */}
+          {/* Zone 2: Single-line handwritten navigation links centered in the bar */}
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-4 lg:gap-6 md:flex"
+            className="hidden items-center justify-center justify-self-center gap-2.5 lg:flex xl:gap-6"
           >
             {navLinks.map((link) => {
               const isActive = activeSection === link.href;
@@ -151,10 +150,10 @@ export function Navbar() {
                   whileHover={SPRING_NAV_HOVER}
                   whileTap={SPRING_NAV_TAP}
                   transition={SPRING_LINK_TRANSITION}
-                  className={`relative inline-block whitespace-nowrap font-hand text-[1.2rem] font-bold tracking-wider transition-colors lg:text-[1.32rem] ${
+                  className={`relative inline-block whitespace-nowrap font-hand text-[1.05rem] font-bold tracking-wider transition-colors xl:text-[1.32rem] ${
                     isActive
-                      ? 'text-[var(--theme-nav-text)]'
-                      : 'text-[var(--theme-nav-muted)] hover:text-[var(--theme-nav-text)]'
+                      ? 'text-black'
+                      : 'text-black/75 hover:text-black'
                   }`}
                 >
                   {link.label}
@@ -170,9 +169,8 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Zone 3: Theme Toggle + Sound Toggle + Language Switcher + Hard-shadow word-swap CTA + Mobile toggle */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-            <ThemeToggle />
+          {/* Zone 3: Sound Toggle + Language Switcher + CTA + Mobile toggle pinned to right corner */}
+          <div className="flex shrink-0 items-center justify-end justify-self-end gap-1.5 sm:gap-2">
             <SoundToggle />
             <LanguageToggle />
 
@@ -183,7 +181,7 @@ export function Navbar() {
               whileHover={SPRING_BUTTON_HOVER}
               whileTap={SPRING_BUTTON_TAP}
               transition={SPRING_BUTTON_TRANSITION}
-              className={`brutal-btn hidden items-center gap-1.5 whitespace-nowrap border-2 border-[var(--theme-border)] px-3.5 py-2 font-display text-sm uppercase tracking-wider brutal-shadow-sm transition-colors xl:inline-flex ${
+              className={`brutal-btn hidden items-center gap-1 whitespace-nowrap border-2 border-black px-2.5 py-1.5 font-display text-xs uppercase tracking-wider brutal-shadow-sm transition-colors lg:inline-flex xl:gap-1.5 xl:px-3.5 xl:py-2 xl:text-sm ${
                 isContactActive
                   ? 'bg-[#14213D] text-white'
                   : 'bg-[#FCA311] text-black'
@@ -191,7 +189,7 @@ export function Navbar() {
             >
               <span>{t.nav.ctaPrefix}</span>
               <span
-                className={`relative inline-flex h-6 min-w-[66px] items-center justify-center overflow-hidden px-1 text-center leading-none ${
+                className={`relative inline-flex h-5 min-w-[52px] items-center justify-center overflow-hidden px-0.5 text-center leading-none xl:h-6 xl:min-w-[66px] xl:px-1 ${
                   isContactActive ? 'text-[#FCA311]' : 'text-[#14213D]'
                 }`}
               >
@@ -220,7 +218,7 @@ export function Navbar() {
               whileHover={SPRING_BUTTON_HOVER}
               whileTap={SPRING_BUTTON_TAP}
               transition={SPRING_BUTTON_TRANSITION}
-              className="brutal-btn inline-flex h-10 w-10 items-center justify-center border-2 border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-surface-text)] brutal-shadow-sm transition-colors hover:bg-[#FCA311] hover:text-black md:hidden"
+              className="brutal-btn inline-flex h-10 w-10 items-center justify-center border-2 border-black bg-white text-black brutal-shadow-sm transition-colors hover:bg-[#FCA311] hover:text-black lg:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </motion.button>
@@ -239,7 +237,7 @@ export function Navbar() {
           className="block h-[10px] w-full sm:h-[13px]"
         >
           <path
-            fill="var(--theme-nav-bg)"
+            fill="#FFFFFF"
             d="M0,0 L1440,0 L1440,8 C1390,14 1345,5 1295,11 C1245,16 1195,6 1140,10 C1085,14 1030,4 975,11 C920,16 865,6 810,9 C755,13 700,5 645,11 C590,15 535,6 480,10 C425,14 370,5 315,11 C260,15 205,6 150,10 C95,14 45,7 0,11 Z"
           />
         </svg>
@@ -255,7 +253,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.18 }}
-            className="border-b-[3px] border-[var(--theme-border)] bg-[var(--theme-nav-bg)] px-5 pb-6 pt-3 shadow-lg md:hidden"
+            className="border-b-[3px] border-black bg-white px-5 pb-6 pt-3 shadow-lg lg:hidden"
           >
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => (
@@ -266,7 +264,7 @@ export function Navbar() {
                   whileHover={SPRING_ROW_HOVER}
                   whileTap={SPRING_ROW_TAP}
                   transition={SPRING_LINK_TRANSITION}
-                  className="border-b border-dashed border-[var(--theme-divider)] py-2.5 font-hand text-2xl font-bold tracking-wider text-[var(--theme-nav-text)] transition-colors hover:text-[var(--theme-nav-accent-text)]"
+                  className="border-b border-dashed border-[#E5E5E5] py-2.5 font-hand text-2xl font-bold tracking-wider text-black transition-colors hover:text-[#14213D]"
                 >
                   {link.label}
                 </motion.a>
@@ -277,7 +275,7 @@ export function Navbar() {
                 whileHover={SPRING_BUTTON_HOVER}
                 whileTap={SPRING_BUTTON_TAP}
                 transition={SPRING_BUTTON_TRANSITION}
-                className="brutal-btn mt-4 inline-flex items-center justify-center border-2 border-[var(--theme-border)] bg-[#FCA311] px-4 py-3 font-display text-base uppercase tracking-wider text-black brutal-shadow-sm"
+                className="brutal-btn mt-4 inline-flex items-center justify-center border-2 border-black bg-[#FCA311] px-4 py-3 font-display text-base uppercase tracking-wider text-black brutal-shadow-sm"
               >
                 {t.nav.mobileCta}
               </motion.a>

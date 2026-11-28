@@ -232,16 +232,16 @@ export function HeroSection() {
       </div>
 
       {/* Organic torn-paper edge into crisp marquee ribbon */}
-      <TornPaperEdge fill="var(--theme-marquee-bg)" position="bottom" />
+      <TornPaperEdge fill="#FFFFFF" position="bottom" />
 
       <div
         dir="ltr"
-        className="marquee-container overflow-hidden border-b-[3px] border-[var(--theme-border)] bg-[var(--theme-marquee-bg)] py-3 text-[var(--theme-marquee-text)] transition-colors duration-200"
+        className="marquee-container overflow-hidden border-b-[3px] border-black bg-white py-3 text-black"
       >
         <div className="animate-marquee flex w-max items-center gap-8">
           {[...t.hero.marqueeItems, ...t.hero.marqueeItems].map((item, idx) => (
             <div key={`${item}-${idx}`} className="flex items-center gap-8">
-              <span className="font-display text-lg uppercase tracking-wider text-[var(--theme-marquee-text)] sm:text-xl">
+              <span className="font-display text-lg uppercase tracking-wider text-black sm:text-xl">
                 {item}
               </span>
               <span

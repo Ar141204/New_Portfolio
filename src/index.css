@@ -12,90 +12,19 @@
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
-:root {
-  --theme-page-bg: #ffffff;
-  --theme-page-text: #000000;
-  --theme-nav-bg: #ffffff;
-  --theme-nav-text: #000000;
-  --theme-nav-muted: rgba(0, 0, 0, 0.75);
-  --theme-nav-accent-text: #14213d;
-  --theme-surface: #ffffff;
-  --theme-surface-elevated: #ffffff;
-  --theme-surface-alt: rgba(229, 229, 229, 0.55);
-  --theme-surface-text: #000000;
-  --theme-surface-muted: rgba(0, 0, 0, 0.8);
-  --theme-surface-subtle: rgba(0, 0, 0, 0.65);
-  --theme-surface-accent: #14213d;
-  --theme-band-paper-bg: #ffffff;
-  --theme-band-navy-bg: #14213d;
-  --theme-band-amber-bg: #fca311;
-  --theme-band-amber-text: #000000;
-  --theme-band-amber-muted: rgba(0, 0, 0, 0.85);
-  --theme-band-amber-eyebrow: #14213d;
-  --theme-marquee-bg: #ffffff;
-  --theme-marquee-text: #000000;
-  --theme-border: #000000;
-  --theme-shadow-color: #000000;
-  --theme-divider: #e5e5e5;
-  --theme-input-bg: #ffffff;
-  --theme-input-text: #000000;
-  --theme-input-placeholder: rgba(0, 0, 0, 0.4);
-  --theme-input-focus-bg: rgba(229, 229, 229, 0.25);
-  --theme-paper-dot: rgba(20, 33, 61, 0.055);
-  --theme-paper-wash: rgba(229, 229, 229, 0.24);
-  --theme-amber-dot: rgba(0, 0, 0, 0.05);
-  --theme-highlight-bg: #fca311;
-}
-
-:root[data-theme="dark"] {
-  --theme-page-bg: #000000;
-  --theme-page-text: #ffffff;
-  --theme-nav-bg: #000000;
-  --theme-nav-text: #ffffff;
-  --theme-nav-muted: rgba(229, 229, 229, 0.82);
-  --theme-nav-accent-text: #fca311;
-  --theme-surface: #14213d;
-  --theme-surface-elevated: #000000;
-  --theme-surface-alt: #14213d;
-  --theme-surface-text: #ffffff;
-  --theme-surface-muted: #e5e5e5;
-  --theme-surface-subtle: rgba(229, 229, 229, 0.78);
-  --theme-surface-accent: #fca311;
-  --theme-band-paper-bg: #000000;
-  --theme-band-navy-bg: #000000;
-  --theme-band-amber-bg: #14213d;
-  --theme-band-amber-text: #ffffff;
-  --theme-band-amber-muted: #e5e5e5;
-  --theme-band-amber-eyebrow: #fca311;
-  --theme-marquee-bg: #14213d;
-  --theme-marquee-text: #ffffff;
-  --theme-border: #fca311;
-  --theme-shadow-color: #fca311;
-  --theme-divider: rgba(229, 229, 229, 0.24);
-  --theme-input-bg: #000000;
-  --theme-input-text: #ffffff;
-  --theme-input-placeholder: rgba(229, 229, 229, 0.45);
-  --theme-input-focus-bg: rgba(20, 33, 61, 0.85);
-  --theme-paper-dot: rgba(255, 255, 255, 0.055);
-  --theme-paper-wash: rgba(20, 33, 61, 0.35);
-  --theme-amber-dot: rgba(255, 255, 255, 0.05);
-  --theme-highlight-bg: #14213d;
-}
-
 @layer base {
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
-    background-color: var(--theme-page-bg);
-    color: var(--theme-page-text);
+    background-color: #ffffff;
+    color: #000000;
     font-family: var(--font-sans);
   }
 
   body {
     overflow-x: clip;
-    background-color: var(--theme-page-bg);
-    color: var(--theme-page-text);
-    transition: background-color 220ms ease, color 220ms ease;
+    background-color: #ffffff;
+    color: #000000;
   }
 
   h1,
@@ -168,42 +97,39 @@ html[lang="ar"] h1 {
 }
 
 .bg-navy-paper {
-  background-color: var(--theme-band-navy-bg);
+  background-color: #14213d;
   background-image:
     radial-gradient(circle at 15% 20%, rgba(0, 0, 0, 0.36) 0%, rgba(20, 33, 61, 0) 60%),
     radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 0);
   background-size: 100% 100%, 22px 22px;
-  transition: background-color 220ms ease;
 }
 
 .bg-white-paper {
-  background-color: var(--theme-band-paper-bg);
+  background-color: #ffffff;
   background-image:
-    radial-gradient(var(--theme-paper-dot) 1px, transparent 0),
-    linear-gradient(180deg, var(--theme-paper-wash) 0%, rgba(255, 255, 255, 0) 28%);
+    radial-gradient(rgba(20, 33, 61, 0.055) 1px, transparent 0),
+    linear-gradient(180deg, rgba(229, 229, 229, 0.24) 0%, rgba(255, 255, 255, 0) 28%);
   background-size: 24px 24px, 100% 100%;
-  transition: background-color 220ms ease, color 220ms ease;
 }
 
 .bg-amber-paper {
-  background-color: var(--theme-band-amber-bg);
+  background-color: #fca311;
   background-image:
-    radial-gradient(var(--theme-amber-dot) 1px, transparent 0);
+    radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 0);
   background-size: 20px 20px;
-  transition: background-color 220ms ease, color 220ms ease;
 }
 
 /* Neo-brutalist tactile hard shadows */
 .brutal-shadow-sm {
-  box-shadow: 3px 3px 0px var(--theme-shadow-color);
+  box-shadow: 3px 3px 0px #000000;
 }
 
 .brutal-shadow {
-  box-shadow: 6px 6px 0px var(--theme-shadow-color);
+  box-shadow: 6px 6px 0px #000000;
 }
 
 .brutal-shadow-lg {
-  box-shadow: 10px 10px 0px var(--theme-shadow-color);
+  box-shadow: 10px 10px 0px #000000;
 }
 
 .brutal-shadow-amber {
@@ -222,11 +148,11 @@ html[lang="ar"] h1 {
 }
 
 .brutal-btn:hover {
-  box-shadow: 6px 6px 0px var(--theme-shadow-color);
+  box-shadow: 6px 6px 0px #000000;
 }
 
 .brutal-btn:active {
-  box-shadow: 1px 1px 0px var(--theme-shadow-color);
+  box-shadow: 1px 1px 0px #000000;
 }
 
 @keyframes marquee-scroll {
@@ -293,7 +219,7 @@ html[lang="ar"] h1 {
 .github-heatmap-wrap .react-activity-calendar__footer {
   margin-top: 0.9rem;
   font-weight: 600;
-  color: var(--theme-surface-accent);
+  color: #14213d;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -14,7 +14,6 @@ import { BackToTopButton } from './components/BackToTopButton';
 import { PrintResume } from './components/PrintResume';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { SoundProvider } from './context/SoundContext';
-import { ThemeProvider } from './context/ThemeContext';
 import { resolveActiveSection } from './utils/portfolioLogic';
 import {
   buildPortfolioJsonLd,
@@ -242,7 +241,7 @@ function PortfolioShell() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="screen-portfolio min-h-screen overflow-x-clip bg-[var(--theme-page-bg)] text-[var(--theme-page-text)] print:hidden">
+      <div className="screen-portfolio min-h-screen overflow-x-clip bg-white text-black print:hidden">
         <ScrollProgressBar />
         <CustomCursor />
         <Navbar />
@@ -268,13 +267,11 @@ function PortfolioShell() {
 
 export function App() {
   return (
-    <ThemeProvider>
-      <LanguageProvider>
-        <SoundProvider>
-          <PortfolioShell />
-        </SoundProvider>
-      </LanguageProvider>
-    </ThemeProvider>
+    <LanguageProvider>
+      <SoundProvider>
+        <PortfolioShell />
+      </SoundProvider>
+    </LanguageProvider>
   );
 }
 

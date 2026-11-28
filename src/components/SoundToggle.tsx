@@ -25,9 +25,9 @@ export function SoundToggle() {
       whileHover={SPRING_BUTTON_HOVER}
       whileTap={SPRING_BUTTON_TAP}
       transition={SPRING_BUTTON_TRANSITION}
-      className={`brutal-btn inline-flex h-10 w-10 shrink-0 items-center justify-center border-2 border-[var(--theme-border)] brutal-shadow-sm transition-colors ${
+      className={`brutal-btn inline-flex h-10 w-10 shrink-0 items-center justify-center border-2 border-black brutal-shadow-sm transition-colors ${
         soundEnabled
-          ? 'bg-[var(--theme-surface)] text-[var(--theme-surface-text)] hover:bg-[#FCA311] hover:text-black'
+          ? 'bg-white text-black hover:bg-[#FCA311] hover:text-black'
           : 'bg-[#14213D] text-[#E5E5E5] hover:bg-black hover:text-[#FCA311]'
       }`}
     >

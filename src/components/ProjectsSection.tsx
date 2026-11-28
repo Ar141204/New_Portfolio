@@ -87,37 +87,37 @@ export function ProjectsSection({
       id="projects"
       itemScope
       itemType="https://schema.org/CollectionPage"
-      className="relative overflow-x-clip scroll-mt-24 bg-amber-paper text-[var(--theme-band-amber-text)]"
+      className="relative overflow-x-clip scroll-mt-24 bg-amber-paper text-black"
     >
       <meta itemProp="name" content={SECTION_SEO.projects.name} />
       <meta itemProp="description" content={SECTION_SEO.projects.description} />
       {/* Top torn edge transitioning from marquee band */}
-      <TornPaperEdge fill="var(--theme-marquee-bg)" position="top" />
+      <TornPaperEdge fill="#FFFFFF" position="top" />
 
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         {/* Section header + handwritten note + Kiki-style rectangular filter buttons with counts */}
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-hand text-2xl font-bold tracking-wide text-[var(--theme-band-amber-eyebrow)]">
+            <p className="font-hand text-2xl font-bold tracking-wide text-[#14213D]">
               {t.projects.eyebrow}
             </p>
-            <h2 className="mt-1 font-display text-5xl uppercase leading-[0.98] text-[var(--theme-band-amber-text)] sm:text-6xl lg:text-7xl">
+            <h2 className="mt-1 font-display text-5xl uppercase leading-[0.98] text-black sm:text-6xl lg:text-7xl">
               {t.projects.heading}
             </h2>
-            <p className="mt-3 max-w-xl text-base font-medium leading-relaxed text-[var(--theme-band-amber-muted)]">
+            <p className="mt-3 max-w-xl text-base font-medium leading-relaxed text-black/85">
               {t.projects.subtitle}
             </p>
           </div>
 
           <div className="hidden items-center gap-2 lg:flex">
-            <p className="font-hand text-2xl font-bold leading-tight text-[var(--theme-band-amber-text)]">
+            <p className="font-hand text-2xl font-bold leading-tight text-black">
               {t.projects.noteTop}
               <br />
               {t.projects.noteBottom}
             </p>
             <CurvedHandArrow
               color="currentColor"
-              className="h-12 w-12 text-[var(--theme-band-amber-text)]"
+              className="h-12 w-12 text-black"
             />
           </div>
         </div>
@@ -141,10 +141,10 @@ export function ProjectsSection({
                 whileHover={SPRING_BUTTON_HOVER}
                 whileTap={SPRING_BUTTON_TAP}
                 transition={SPRING_BUTTON_TRANSITION}
-                className={`brutal-btn inline-flex items-center gap-2 border-2 border-[var(--theme-border)] px-4 py-2 font-hand text-xl font-bold tracking-wide brutal-shadow-sm ${
+                className={`brutal-btn inline-flex items-center gap-2 border-2 border-black px-4 py-2 font-hand text-xl font-bold tracking-wide brutal-shadow-sm ${
                   isSelected
-                    ? 'bg-[var(--theme-band-amber-eyebrow)] text-[var(--theme-surface-elevated)] data-active-tab'
-                    : 'bg-[var(--theme-surface-elevated)] text-[var(--theme-surface-text)] hover:bg-[#FCA311] hover:text-black'
+                    ? 'bg-black text-[#FCA311]'
+                    : 'bg-white text-black hover:bg-[#14213D] hover:text-white'
                 }`}
               >
                 <span>{t.projects.categories[category]}</span>
@@ -191,7 +191,7 @@ export function ProjectsSection({
                   <meta itemProp="url" content={projectSeo.path} />
                   <div
                     data-testid={`project-card-${project.id}`}
-                    className={`group flex w-full flex-col border-[2.5px] border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] text-[var(--theme-surface-text)] p-6 brutal-shadow transition-[transform,scale,rotate,translate,border-color,box-shadow,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:-translate-y-1.5 hover:scale-[1.025] hover:rotate-0 hover:border-[#FCA311] hover:shadow-[9px_9px_0_var(--theme-shadow-color)] ${
+                    className={`group flex w-full flex-col border-[2.5px] border-black bg-white p-6 text-black brutal-shadow transition-[transform,scale,rotate,translate,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:-translate-y-1.5 hover:scale-[1.025] hover:rotate-0 hover:border-[#FCA311] hover:shadow-[9px_9px_0_#000000] ${
                       CARD_ROTATIONS[idx % CARD_ROTATIONS.length]
                     }`}
                   >
@@ -200,7 +200,7 @@ export function ProjectsSection({
                       type="button"
                       onClick={() => openProject(project)}
                       aria-label={`${t.projects.inspectCta}: ${project.title}`}
-                      className="relative mb-5 block aspect-[16/10] w-full overflow-hidden border-2 border-[var(--theme-border)] bg-[#14213D] text-start transition-colors duration-300 group-hover:border-[#FCA311]"
+                      className="relative mb-5 block aspect-[16/10] w-full overflow-hidden border-2 border-black bg-[#14213D] text-start transition-colors duration-300 group-hover:border-[#FCA311]"
                     >
                       <img
                         src={project.image}
@@ -223,12 +223,12 @@ export function ProjectsSection({
 
                     {/* Header */}
                     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--theme-surface-accent)]">
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#14213D]">
                         {localized?.subtitle ?? project.subtitle}
                       </p>
                       <span
                         data-testid={`project-reading-time-${project.id}`}
-                        className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--theme-surface-muted)] tabular-nums"
+                        className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-black/75 tabular-nums"
                       >
                         <Clock
                           className="h-3.5 w-3.5 shrink-0 text-[#FCA311] stroke-[2.5]"
@@ -239,26 +239,26 @@ export function ProjectsSection({
                         </span>
                       </span>
                     </div>
-                    <h3 className="mt-1 font-display text-3xl uppercase leading-[1.02] text-[var(--theme-surface-text)]">
+                    <h3 className="mt-1 font-display text-3xl uppercase leading-[1.02] text-black">
                       {project.title}
                     </h3>
 
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--theme-surface-muted)]">
+                    <p className="mt-3 text-sm leading-relaxed text-black/80">
                       {localized?.summary ?? project.summary}
                     </p>
 
                     {/* Kiki signature dashed separator */}
-                    <hr className="my-5 border-t-2 border-dashed border-[var(--theme-divider)] transition-colors duration-300 group-hover:border-[#FCA311]/55" />
+                    <hr className="my-5 border-t-2 border-dashed border-[#E5E5E5] transition-colors duration-300 group-hover:border-[#FCA311]/55" />
 
                     {/* Handwritten takeaway quote + clean stack line */}
-                    <p className="font-hand text-[1.3rem] font-bold leading-snug text-[var(--theme-surface-accent)]">
+                    <p className="font-hand text-[1.3rem] font-bold leading-snug text-[#14213D]">
                       &ldquo;{localized?.highlights[0] ?? project.highlights[0]}
                       &rdquo;
                     </p>
 
                     <p
                       dir="ltr"
-                      className="mt-3 text-xs font-semibold uppercase tracking-wide text-[var(--theme-surface-subtle)]"
+                      className="mt-3 text-xs font-semibold uppercase tracking-wide text-black/65"
                     >
                       {project.stack.join(' • ')}
                     </p>
@@ -289,7 +289,7 @@ export function ProjectsSection({
                             whileHover={SPRING_LINK_HOVER}
                             whileTap={SPRING_LINK_TAP}
                             transition={SPRING_LINK_TRANSITION}
-                            className="group/link inline-flex flex-col items-center font-hand text-lg font-bold tracking-wider text-[var(--theme-surface-text)]"
+                            className="group/link inline-flex flex-col items-center font-hand text-lg font-bold tracking-wider text-black"
                           >
                             <span className="inline-flex items-center gap-1">
                               {t.projects.openLiveCta}
@@ -309,22 +309,22 @@ export function ProjectsSection({
                             whileHover={SPRING_LINK_HOVER}
                             whileTap={SPRING_LINK_TAP}
                             transition={SPRING_LINK_TRANSITION}
-                            className="group/link inline-flex flex-col items-center font-hand text-lg font-bold tracking-wider text-[var(--theme-surface-text)]"
+                            className="group/link inline-flex flex-col items-center font-hand text-lg font-bold tracking-wider text-black"
                           >
                             <span className="inline-flex items-center gap-1">
                               <Github className="h-4 w-4" />
                               {t.projects.viewSourceCta}
                             </span>
                             <WavyUnderline
-                              color="var(--theme-surface-accent)"
+                              color="#14213D"
                               className="mt-0.5 w-24"
                             />
                           </motion.a>
                         ) : (
-                          <span className="inline-flex flex-col items-center font-hand text-lg font-bold tracking-wider text-[var(--theme-surface-accent)]">
+                          <span className="inline-flex flex-col items-center font-hand text-lg font-bold tracking-wider text-[#14213D]">
                             <span>{t.projects.inDevelopment}</span>
                             <WavyUnderline
-                              color="var(--theme-surface-accent)"
+                              color="#14213D"
                               className="mt-0.5 w-28"
                             />
                           </span>
@@ -340,7 +340,7 @@ export function ProjectsSection({
       </div>
 
       {/* Bottom torn-paper transition into paper editorial band */}
-      <TornPaperEdge fill="var(--theme-band-paper-bg)" position="bottom" />
+      <TornPaperEdge fill="#FFFFFF" position="bottom" />
 
       <ProjectModal
         project={activeProject}

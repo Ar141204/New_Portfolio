@@ -5,7 +5,6 @@ import { GitHubCalendar } from 'react-github-calendar';
 import 'react-github-calendar/tooltips.css';
 import { PROFILE } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
-import { useTheme } from '../context/ThemeContext';
 import {
   extractGitHubUsername,
   formatContributionTooltip,
@@ -24,14 +23,12 @@ import {
 
 const HEATMAP_THEME = {
   light: ['#E5E5E5', '#FDE2B3', '#FDC362', '#FCA311', '#14213D'],
-  dark: ['#000000', '#5C3D07', '#A66C0B', '#FCA311', '#FFFFFF'],
 };
 
 const YEAR_OPTIONS = getAvailableContributionYears(new Date().getFullYear(), 1);
 
 export function GitHubActivityCard() {
   const { t } = useLanguage();
-  const { isDark } = useTheme();
   const [selectedYear, setSelectedYear] =
     useState<ContributionYearOption>('last');
   const username = extractGitHubUsername(PROFILE.githubUrl);
@@ -43,7 +40,7 @@ export function GitHubActivityCard() {
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.3 }}
       data-testid="github-activity-card"
-      className="relative mt-10 border-[2.5px] border-[var(--theme-border)] bg-[var(--theme-surface)] p-6 pt-7 text-[var(--theme-surface-text)] brutal-shadow sm:p-8 sm:pt-8"
+      className="relative mt-10 border-[2.5px] border-black bg-white p-6 pt-7 text-black brutal-shadow sm:p-8 sm:pt-8"
     >
       <TapeStrip
         color="#FCA311"
@@ -51,13 +48,13 @@ export function GitHubActivityCard() {
       />
 
       {/* Card Header + Year Switcher */}
-      <div className="flex flex-col gap-5 border-b-2 border-dashed border-[var(--theme-divider)] pb-5 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-5 border-b-2 border-dashed border-[#E5E5E5] pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="font-hand text-lg font-bold text-[var(--theme-surface-accent)]">
+            <span className="font-hand text-lg font-bold text-[#14213D]">
               {t.github.eyebrow}
             </span>
-            <span aria-hidden="true" className="text-[var(--theme-surface-subtle)]">
+            <span aria-hidden="true" className="text-black/40">
               ·
             </span>
             <motion.a
@@ -68,7 +65,7 @@ export function GitHubActivityCard() {
               whileHover={SPRING_LINK_HOVER}
               whileTap={SPRING_LINK_TAP}
               transition={SPRING_LINK_TRANSITION}
-              className="inline-flex items-center gap-1 font-hand text-lg font-bold text-[var(--theme-surface-accent)] underline decoration-[#FCA311] decoration-2 underline-offset-4 transition-colors hover:text-[var(--theme-surface-text)]"
+              className="inline-flex items-center gap-1 font-hand text-lg font-bold text-[#14213D] underline decoration-[#FCA311] decoration-2 underline-offset-4 transition-colors hover:text-black"
             >
               <Github className="h-4 w-4" />
               <span>@{username}</span>
@@ -76,11 +73,11 @@ export function GitHubActivityCard() {
             </motion.a>
           </div>
 
-          <h3 className="mt-1 font-display text-3xl uppercase leading-none text-[var(--theme-surface-text)] sm:text-4xl">
+          <h3 className="mt-1 font-display text-3xl uppercase leading-none text-black sm:text-4xl">
             {t.github.heading}
           </h3>
 
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--theme-surface-muted)]">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-black/80">
             {t.github.subtitle}
           </p>
         </div>
@@ -103,10 +100,10 @@ export function GitHubActivityCard() {
                 whileHover={SPRING_BUTTON_HOVER}
                 whileTap={SPRING_BUTTON_TAP}
                 transition={SPRING_BUTTON_TRANSITION}
-                className={`brutal-btn border-2 border-[var(--theme-border)] px-3 py-1.5 font-display text-xs uppercase tracking-wider brutal-shadow-sm ${
+                className={`brutal-btn border-2 border-black px-3 py-1.5 font-display text-xs uppercase tracking-wider brutal-shadow-sm ${
                   isSelected
                     ? 'bg-[#FCA311] text-black'
-                    : 'bg-[var(--theme-surface-elevated)] text-[var(--theme-surface-text)] hover:bg-[#FCA311] hover:text-black'
+                    : 'bg-white text-black hover:bg-[#14213D] hover:text-white'
                 }`}
               >
                 {label}
@@ -124,7 +121,7 @@ export function GitHubActivityCard() {
         <GitHubCalendar
           username={username}
           year={selectedYear}
-          colorScheme={isDark ? 'dark' : 'light'}
+          colorScheme="light"
           theme={HEATMAP_THEME}
           blockSize={15}
           blockMargin={4}

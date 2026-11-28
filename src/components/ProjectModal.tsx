@@ -69,10 +69,10 @@ export function ProjectModal({
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border-[3px] border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] text-[var(--theme-surface-text)] brutal-shadow-lg"
+            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border-[3px] border-black bg-white text-black brutal-shadow-lg"
           >
             {/* Top image banner */}
-            <div className="relative aspect-[16/8.5] w-full overflow-hidden border-b-[3px] border-[var(--theme-border)] bg-[#14213D]">
+            <div className="relative aspect-[16/8.5] w-full overflow-hidden border-b-[3px] border-black bg-[#14213D]">
               <img
                 src={project.image}
                 alt={project.imageAlt}
@@ -89,32 +89,32 @@ export function ProjectModal({
               >
                 <X className="h-5 w-5 stroke-[2.5]" />
               </motion.button>
-              <span className="absolute bottom-3 start-4 border-2 border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] px-3 py-1 font-display text-xs uppercase tracking-wider text-[var(--theme-surface-text)] brutal-shadow-sm">
+              <span className="absolute bottom-3 start-4 border-2 border-black bg-white px-3 py-1 font-display text-xs uppercase tracking-wider text-black brutal-shadow-sm">
                 {t.projects.modal.caseStudy} {project.index} · {project.year} ·{' '}
                 {readingTime?.minutes} {t.projects.minReadSuffix.toUpperCase()}
               </span>
             </div>
 
             <div className="p-6 sm:p-8">
-              <p className="font-hand text-2xl font-bold text-[var(--theme-surface-accent)]">
+              <p className="font-hand text-2xl font-bold text-[#14213D]">
                 {localized?.subtitle ?? project.subtitle}
               </p>
               <h3
                 id="project-modal-title"
-                className="mt-1 font-display text-4xl uppercase leading-none text-[var(--theme-surface-text)] sm:text-5xl"
+                className="mt-1 font-display text-4xl uppercase leading-none text-black sm:text-5xl"
               >
                 {project.title}
               </h3>
 
-              <p className="mt-4 text-base leading-relaxed text-[var(--theme-surface-muted)]">
+              <p className="mt-4 text-base leading-relaxed text-black/80">
                 {localized?.summary ?? project.summary}
               </p>
 
-              <div className="mt-6 border-2 border-[var(--theme-border)] bg-[var(--theme-surface-alt)] p-5">
-                <h4 className="font-display text-lg uppercase tracking-wider text-[var(--theme-surface-accent)]">
+              <div className="mt-6 border-2 border-black bg-[#E5E5E5]/55 p-5">
+                <h4 className="font-display text-lg uppercase tracking-wider text-[#14213D]">
                   {t.projects.modal.systemArchitecture}
                 </h4>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--theme-surface-muted)]">
+                <p className="mt-2 text-sm leading-relaxed text-black/85">
                   {localized?.architecture ?? project.architecture}
                 </p>
 
@@ -125,15 +125,15 @@ export function ProjectModal({
                       return (
                         <div
                           key={stage.step}
-                          className="border-2 border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] p-3.5 brutal-shadow-sm"
+                          className="border-2 border-black bg-white p-3.5 brutal-shadow-sm"
                         >
                           <span className="inline-block border border-black bg-[#FCA311] px-2 py-0.5 font-display text-xs uppercase tracking-wider text-black">
                             {t.projects.modal.stage} {stage.step}
                           </span>
-                          <h5 className="mt-2 font-display text-base uppercase leading-tight text-[var(--theme-surface-text)]">
+                          <h5 className="mt-2 font-display text-base uppercase leading-tight text-black">
                             {localizedStage?.title ?? stage.title}
                           </h5>
-                          <p className="mt-1.5 text-xs leading-relaxed text-[var(--theme-surface-muted)]">
+                          <p className="mt-1.5 text-xs leading-relaxed text-black/80">
                             {localizedStage?.detail ?? stage.detail}
                           </p>
                         </div>
@@ -144,29 +144,29 @@ export function ProjectModal({
               </div>
 
               <div className="mt-6">
-                <h4 className="font-display text-lg uppercase tracking-wider text-[var(--theme-surface-text)]">
+                <h4 className="font-display text-lg uppercase tracking-wider text-black">
                   {t.projects.modal.keyOutcomes}
                 </h4>
                 <ul className="mt-3 space-y-2.5">
                   {(localized?.highlights ?? project.highlights).map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--theme-surface-muted)]"
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-black/85"
                     >
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 stroke-[3] text-[var(--theme-surface-accent)]" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 stroke-[3] text-[#14213D]" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-6 border-t-2 border-dashed border-[var(--theme-divider)] pt-5">
-                <h4 className="font-display text-sm uppercase tracking-wider text-[var(--theme-surface-subtle)]">
+              <div className="mt-6 border-t-2 border-dashed border-[#E5E5E5] pt-5">
+                <h4 className="font-display text-sm uppercase tracking-wider text-black/65">
                   {t.projects.modal.techStack}
                 </h4>
                 <p
                   dir="ltr"
-                  className="mt-2 text-sm font-semibold text-[var(--theme-surface-accent)]"
+                  className="mt-2 text-sm font-semibold text-[#14213D]"
                 >
                   {project.stack.join(' · ')}
                 </p>

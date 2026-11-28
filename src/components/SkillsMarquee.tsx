@@ -163,7 +163,7 @@ export function SkillsMarquee({
           whileHover={SPRING_BUTTON_HOVER}
           whileTap={SPRING_BUTTON_TAP}
           transition={SPRING_BUTTON_TRANSITION}
-          className="brutal-btn inline-flex items-center gap-1.5 border-2 border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-1 font-display text-xs uppercase tracking-wider text-[var(--theme-surface-text)] brutal-shadow-sm hover:bg-[#FCA311] hover:text-black"
+          className="brutal-btn inline-flex items-center gap-1.5 border-2 border-black bg-white px-3 py-1 font-display text-xs uppercase tracking-wider text-black brutal-shadow-sm hover:bg-[#FCA311] hover:text-black"
         >
           {isManuallyPaused ? (
             <>
@@ -187,7 +187,7 @@ export function SkillsMarquee({
         data-paused={isPaused ? 'true' : 'false'}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="skills-marquee border-y-[3px] border-[var(--theme-border)] bg-black"
+        className="skills-marquee border-y-[3px] border-black bg-black"
       >
         <MarqueeTrack
           items={primaryRow}
