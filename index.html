@@ -38,12 +38,13 @@
     <meta name="twitter:image" content="/og-card.jpg" />
 
     <!-- Schema.org Structured Data -->
-    <script type="application/ld+json">
+    <script id="portfolio-jsonld" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
             "@type": "Person",
+            "@id": "/#person",
             "name": "Abdul Rahman M",
             "jobTitle": "AI Engineer & Full-Stack Developer",
             "description": "Computer Science graduate (B.Tech CSE '26) and published patent inventor building production full-stack software, document forensics platforms, and applied AI infrastructure.",
@@ -75,8 +76,151 @@
           },
           {
             "@type": "WebSite",
+            "@id": "/#website",
             "name": "Abdul Rahman M | Portfolio",
             "description": "Interactive software engineering and AI infrastructure portfolio of Abdul Rahman M, showcasing full-stack systems, machine learning projects, experience, and credentials."
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "/#profilepage",
+            "name": "Abdul Rahman M | Portfolio",
+            "description": "Interactive software engineering and AI infrastructure portfolio of Abdul Rahman M, showcasing full-stack systems, machine learning projects, experience, and credentials.",
+            "mainEntity": { "@id": "/#person" },
+            "hasPart": [
+              {
+                "@type": "WebPageElement",
+                "@id": "/#top",
+                "name": "Portfolio Overview & Hero",
+                "url": "/#top",
+                "description": "Explore Abdul Rahman M's portfolio featuring production AI infrastructure, full-stack web apps, published LLM patent work, and engineering roles."
+              },
+              {
+                "@type": "CollectionPage",
+                "@id": "/#projects",
+                "name": "Featured Engineering Builds",
+                "url": "/#projects",
+                "description": "Inspect production AI forensics, full-stack travel, satellite water forecasting, and YOLOv8 computer vision builds by Abdul Rahman M with case studies."
+              },
+              {
+                "@type": "AboutPage",
+                "@id": "/#about",
+                "name": "Engineering Philosophy & Capabilities",
+                "url": "/#about",
+                "description": "Discover Abdul Rahman M's engineering approach across full-stack architecture, n8n and Make automation pipelines, applied AI services, and mentorship."
+              },
+              {
+                "@type": "WebPageElement",
+                "@id": "/#experience",
+                "name": "Work Experience & Leadership Timeline",
+                "url": "/#experience",
+                "description": "Review engineering experience across Vyntrix Technologies, Kutty Pixel Inc., Blue Screen Programming Club, and enterprise SQL systems at TNPL."
+              },
+              {
+                "@type": "WebPageElement",
+                "@id": "/#education",
+                "name": "Academic Education Ledger",
+                "url": "/#education",
+                "description": "Academic background including B.Tech in Computer Science and Engineering (8.5 CGPA) at Hindustan Institute of Technology and Science in Chennai."
+              },
+              {
+                "@type": "WebPageElement",
+                "@id": "/#skills",
+                "name": "Technical Toolkit & Competencies",
+                "url": "/#skills",
+                "description": "Explore 32 technical competencies across Python, FastAPI, React, Node.js, SQL, Docker, Linux, n8n, Make, and modern agentic AI engineering tools."
+              },
+              {
+                "@type": "WebPageElement",
+                "@id": "/#credentials",
+                "name": "Published Patent & Verified Credentials",
+                "url": "/#credentials",
+                "description": "Inspect Indian Patent App. No. 202641046843 for hybrid LLM verification alongside Microsoft Azure AI, cybersecurity, SQL, and Python credentials."
+              },
+              {
+                "@type": "ContactPage",
+                "@id": "/#contact",
+                "name": "Direct Contact & Collaborations",
+                "url": "/#contact",
+                "description": "Connect with Abdul Rahman M for AI engineering, full-stack software roles, or custom automation builds via direct form, email, GitHub, and resume."
+              }
+            ]
+          },
+          {
+            "@type": "ItemList",
+            "@id": "/#projects-list",
+            "name": "Featured Software & AI Engineering Projects",
+            "numberOfItems": 4,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "url": "/projects/verivault",
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "VeriVault",
+                  "alternateName": "Financial Document Forensic Audit Platform",
+                  "url": "/projects/verivault",
+                  "applicationCategory": "BusinessApplication",
+                  "operatingSystem": "Web, Cross-Platform",
+                  "datePublished": "2026",
+                  "description": "VeriVault is a Python, FastAPI, and React financial document forensics platform using PyMuPDF inspection and NumPy ELA heatmaps to catch tampering.",
+                  "author": { "@id": "/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "url": "/projects/skyray-holidays",
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "SkyRay Holidays",
+                  "alternateName": "Travel & Holiday Booking Web Platform",
+                  "url": "/projects/skyray-holidays",
+                  "applicationCategory": "TravelApplication",
+                  "operatingSystem": "Web, Cross-Platform",
+                  "datePublished": "2026",
+                  "codeRepository": "https://github.com/Ar141204/SkyRayHolidays",
+                  "sameAs": "https://skyrayholidays.com",
+                  "description": "SkyRay Holidays is a live commercial React and Tailwind CSS travel booking platform with curated tour catalogs and direct itinerary inquiry workflows.",
+                  "author": { "@id": "/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "url": "/projects/water-quality-forecast",
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Water Quality Forecast System",
+                  "alternateName": "Satellite Environmental Intelligence",
+                  "url": "/projects/water-quality-forecast",
+                  "applicationCategory": "UtilitiesApplication",
+                  "operatingSystem": "Web, Cross-Platform",
+                  "datePublished": "2025",
+                  "codeRepository": "https://github.com/Ar141204/Water-Quality-Forecast-Analytics-System",
+                  "sameAs": "https://water-quality-intelligence.onrender.com/",
+                  "description": "Ensemble AI system combining Google Earth Engine satellite imagery, Prophet, ARIMA, LSTM, and Node.js to forecast water risk across 38 districts.",
+                  "author": { "@id": "/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "url": "/projects/traffic-density-analyzer",
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Traffic Density Analyzer",
+                  "alternateName": "Real Time Computer Vision",
+                  "url": "/projects/traffic-density-analyzer",
+                  "applicationCategory": "DeveloperApplication",
+                  "operatingSystem": "Web, Cross-Platform",
+                  "datePublished": "2025",
+                  "codeRepository": "https://github.com/Ar141204/Traffic-Density-Analyzer",
+                  "description": "Real-time urban traffic monitoring application using YOLOv8 computer vision and a Python Flask backend to compute live vehicle density metrics.",
+                  "author": { "@id": "/#person" }
+                }
+              }
+            ]
           }
         ]
       }
@@ -89,7 +233,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-white text-black antialiased selection:bg-[#FCA311] selection:text-black">
+  <body class="bg-[var(--theme-page-bg)] text-[var(--theme-page-text)] antialiased selection:bg-[#FCA311] selection:text-black">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

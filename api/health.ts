@@ -9,10 +9,21 @@ export default function handler(
   _req: IncomingMessage,
   res: VercelLikeResponse
 ): void {
+  const rawPass =
+    process.env.GMAIL_SMTP_APP_PASSWORD ||
+    process.env.GMAIL_APP_PASSWORD ||
+    process.env.GOOGLE_APP_PASSWORD ||
+    process.env.EMAIL_APP_PASSWORD ||
+    process.env.APP_PASSWORD ||
+    process.env.SMTP_APP_PASSWORD ||
+    process.env.SMTP_PASSWORD ||
+    process.env.SMTP_PASS ||
+    process.env.GMAIL_PASSWORD ||
+    process.env.GMAIL_PASS;
   const payload = {
     ok: true,
     smtpConfigured: Boolean(
-      process.env.GMAIL_SMTP_APP_PASSWORD?.replace(/\s+/g, '').trim()
+      rawPass?.replace(/^["']|["']$/g, '').replace(/\s+/g, '').trim()
     ),
   };
   res.setHeader('Cache-Control', 'no-store');

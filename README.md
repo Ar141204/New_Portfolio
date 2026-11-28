@@ -61,8 +61,8 @@ See `.env.example`:
 This project includes Vercel Serverless Functions under `api/` (`/api/contact` and `/api/health`) and `vercel.json` so the contact form works in production on Vercel:
 
 1. Push the repository to GitHub and import it into Vercel.
-2. In Vercel **Project Settings → Environment Variables**, add `GMAIL_SMTP_APP_PASSWORD` (your 16-character Google App Password).
-3. Redeploy so `/api/contact` sends contact form submissions straight to your Gmail inbox.
+2. In Vercel **Project Settings → Environment Variables**, add `GMAIL_SMTP_APP_PASSWORD` (your 16-character Google App Password) and ensure **Production** (and Preview if desired) is checked.
+3. **Redeploy** the latest deployment in Vercel (**Deployments → ⋯ → Redeploy**) — Vercel only injects newly added environment variables into new deployments.
 
 ## Contact
 

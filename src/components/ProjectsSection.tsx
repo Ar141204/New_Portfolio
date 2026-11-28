@@ -12,6 +12,7 @@ import {
   estimateProjectReadingTime,
   filterProjects,
 } from '../utils/portfolioLogic';
+import { getProjectSeoMeta, SECTION_SEO } from '../utils/seo';
 import { ProjectModal } from './ProjectModal';
 import {
   CurvedHandArrow,
@@ -43,47 +44,81 @@ const CARD_ROTATIONS = [
 ];
 
 interface ProjectsSectionProps {
+  activeProject?: ProjectItem | null;
+  onOpenProject?: (project: ProjectItem) => void;
+  onCloseProject?: () => void;
   onRequestDemo?: (project: ProjectItem) => void;
 }
 
-export function ProjectsSection({ onRequestDemo }: ProjectsSectionProps) {
+export function ProjectsSection({
+  activeProject: controlledProject,
+  onOpenProject,
+  onCloseProject,
+  onRequestDemo,
+}: ProjectsSectionProps) {
   const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] =
     useState<ProjectCategory>('All');
-  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [internalProject, setInternalProject] = useState<ProjectItem | null>(
+    null
+  );
+
+  const activeProject =
+    controlledProject !== undefined ? controlledProject : internalProject;
+  const openProject = (project: ProjectItem) => {
+    if (onOpenProject) {
+      onOpenProject(project);
+    } else {
+      setInternalProject(project);
+    }
+  };
+  const closeProject = () => {
+    if (onCloseProject) {
+      onCloseProject();
+    } else {
+      setInternalProject(null);
+    }
+  };
 
   const visibleProjects = filterProjects(PROJECTS, selectedCategory);
 
   return (
-    <section
+      <section
       id="projects"
-      className="relative overflow-x-clip scroll-mt-24 bg-amber-paper text-black"
+      itemScope
+      itemType="https://schema.org/CollectionPage"
+      className="relative overflow-x-clip scroll-mt-24 bg-amber-paper text-[var(--theme-band-amber-text)]"
     >
-      {/* Top torn edge transitioning from white marquee band */}
-      <TornPaperEdge fill="#FFFFFF" position="top" />
+      <meta itemProp="name" content={SECTION_SEO.projects.name} />
+      <meta itemProp="description" content={SECTION_SEO.projects.description} />
+      {/* Top torn edge transitioning from marquee band */}
+      <TornPaperEdge fill="var(--theme-marquee-bg)" position="top" />
 
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         {/* Section header + handwritten note + Kiki-style rectangular filter buttons with counts */}
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-hand text-2xl font-bold tracking-wide text-[#14213D]">
+            <p className="font-hand text-2xl font-bold tracking-wide text-[var(--theme-band-amber-eyebrow)]">
               {t.projects.eyebrow}
             </p>
-            <h2 className="mt-1 font-display text-5xl uppercase leading-[0.98] text-black sm:text-6xl lg:text-7xl">
+            <h2 className="mt-1 font-display text-5xl uppercase leading-[0.98] text-[var(--theme-band-amber-text)] sm:text-6xl lg:text-7xl">
               {t.projects.heading}
             </h2>
-            <p className="mt-3 max-w-xl text-base font-medium leading-relaxed text-black/85">
+            <p className="mt-3 max-w-xl text-base font-medium leading-relaxed text-[var(--theme-band-amber-muted)]">
               {t.projects.subtitle}
             </p>
           </div>
 
           <div className="hidden items-center gap-2 lg:flex">
-            <p className="font-hand text-2xl font-bold leading-tight text-black">
+            <p className="font-hand text-2xl font-bold leading-tight text-[var(--theme-band-amber-text)]">
               {t.projects.noteTop}
               <br />
               {t.projects.noteBottom}
             </p>
-            <CurvedHandArrow className="h-12 w-12 text-black" />
+            <CurvedHandArrow
+              color="currentColor"
+              className="h-12 w-12 text-[var(--theme-band-amber-text)]"
+            />
           </div>
         </div>
 
@@ -106,10 +141,10 @@ export function ProjectsSection({ onRequestDemo }: ProjectsSectionProps) {
                 whileHover={SPRING_BUTTON_HOVER}
                 whileTap={SPRING_BUTTON_TAP}
                 transition={SPRING_BUTTON_TRANSITION}
-                className={`brutal-btn inline-flex items-center gap-2 border-2 border-black px-4 py-2 font-hand text-xl font-bold tracking-wide brutal-shadow-sm ${
+                className={`brutal-btn inline-flex items-center gap-2 border-2 border-[var(--theme-border)] px-4 py-2 font-hand text-xl font-bold tracking-wide brutal-shadow-sm ${
                   isSelected
-                    ? 'bg-black text-[#FCA311]'
-                    : 'bg-white text-black hover:bg-[#14213D] hover:text-white'
+                    ? 'bg-[var(--theme-band-amber-eyebrow)] text-[var(--theme-surface-elevated)] data-active-tab'
+                    : 'bg-[var(--theme-surface-elevated)] text-[var(--theme-surface-text)] hover:bg-[#FCA311] hover:text-black'
                 }`}
               >
                 <span>{t.projects.categories[category]}</span>
@@ -133,28 +168,39 @@ export function ProjectsSection({ onRequestDemo }: ProjectsSectionProps) {
                   project.statusBadge as keyof typeof t.projects.statusBadges
                 ] ?? project.statusBadge;
 
+              const projectSeo = getProjectSeoMeta(project);
+
               return (
                 <motion.article
                   layout
                   key={project.id}
+                  itemScope
+                  itemType="https://schema.org/SoftwareApplication"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.28 }}
                   className="relative flex hover:z-10"
                 >
+                  <meta itemProp="name" content={project.title} />
+                  <meta itemProp="description" content={projectSeo.description} />
+                  <meta
+                    itemProp="applicationCategory"
+                    content={projectSeo.applicationCategory}
+                  />
+                  <meta itemProp="url" content={projectSeo.path} />
                   <div
                     data-testid={`project-card-${project.id}`}
-                    className={`group flex w-full flex-col border-[2.5px] border-black bg-white p-6 brutal-shadow transition-[transform,scale,rotate,translate,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:-translate-y-1.5 hover:scale-[1.025] hover:rotate-0 hover:border-[#14213D] hover:shadow-[9px_9px_0_#14213D] ${
+                    className={`group flex w-full flex-col border-[2.5px] border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] text-[var(--theme-surface-text)] p-6 brutal-shadow transition-[transform,scale,rotate,translate,border-color,box-shadow,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:-translate-y-1.5 hover:scale-[1.025] hover:rotate-0 hover:border-[#FCA311] hover:shadow-[9px_9px_0_var(--theme-shadow-color)] ${
                       CARD_ROTATIONS[idx % CARD_ROTATIONS.length]
                     }`}
                   >
                     {/* Visual frame */}
                     <button
                       type="button"
-                      onClick={() => setActiveProject(project)}
+                      onClick={() => openProject(project)}
                       aria-label={`${t.projects.inspectCta}: ${project.title}`}
-                      className="relative mb-5 block aspect-[16/10] w-full overflow-hidden border-2 border-black bg-[#14213D] text-start transition-colors duration-300 group-hover:border-[#FCA311]"
+                      className="relative mb-5 block aspect-[16/10] w-full overflow-hidden border-2 border-[var(--theme-border)] bg-[#14213D] text-start transition-colors duration-300 group-hover:border-[#FCA311]"
                     >
                       <img
                         src={project.image}
@@ -177,12 +223,12 @@ export function ProjectsSection({ onRequestDemo }: ProjectsSectionProps) {
 
                     {/* Header */}
                     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#14213D]">
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--theme-surface-accent)]">
                         {localized?.subtitle ?? project.subtitle}
                       </p>
                       <span
                         data-testid={`project-reading-time-${project.id}`}
-                        className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-black/75 tabular-nums"
+                        className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--theme-surface-muted)] tabular-nums"
                       >
                         <Clock
                           className="h-3.5 w-3.5 shrink-0 text-[#FCA311] stroke-[2.5]"
@@ -193,35 +239,38 @@ export function ProjectsSection({ onRequestDemo }: ProjectsSectionProps) {
                         </span>
                       </span>
                     </div>
-                    <h3 className="mt-1 font-display text-3xl uppercase leading-[1.02] text-black">
+                    <h3 className="mt-1 font-display text-3xl uppercase leading-[1.02] text-[var(--theme-surface-text)]">
                       {project.title}
                     </h3>
 
-                    <p className="mt-3 text-sm leading-relaxed text-black/80">
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--theme-surface-muted)]">
                       {localized?.summary ?? project.summary}
                     </p>
 
                     {/* Kiki signature dashed separator */}
-                    <hr className="my-5 border-t-2 border-dashed border-[#E5E5E5] transition-colors duration-300 group-hover:border-[#14213D]/35" />
+                    <hr className="my-5 border-t-2 border-dashed border-[var(--theme-divider)] transition-colors duration-300 group-hover:border-[#FCA311]/55" />
 
                     {/* Handwritten takeaway quote + clean stack line */}
-                    <p className="font-hand text-[1.3rem] font-bold leading-snug text-[#14213D]">
+                    <p className="font-hand text-[1.3rem] font-bold leading-snug text-[var(--theme-surface-accent)]">
                       &ldquo;{localized?.highlights[0] ?? project.highlights[0]}
                       &rdquo;
                     </p>
 
                     <p
                       dir="ltr"
-                      className="mt-3 text-xs font-semibold uppercase tracking-wide text-black/65"
+                      className="mt-3 text-xs font-semibold uppercase tracking-wide text-[var(--theme-surface-subtle)]"
                     >
                       {project.stack.join(' • ')}
                     </p>
 
                     {/* Card footer actions — Kiki signature amber brutal button + wavy underlined handwritten link */}
                     <div className="mt-auto pt-6">
-                      <motion.button
-                        type="button"
-                        onClick={() => setActiveProject(project)}
+                      <motion.a
+                        href={projectSeo.path}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          openProject(project);
+                        }}
                         whileHover={SPRING_BUTTON_HOVER}
                         whileTap={SPRING_BUTTON_TAP}
                         transition={SPRING_BUTTON_TRANSITION}
@@ -229,7 +278,7 @@ export function ProjectsSection({ onRequestDemo }: ProjectsSectionProps) {
                       >
                         <Layers className="h-4 w-4 stroke-[2.4]" />
                         <span>{t.projects.inspectCta}</span>
-                      </motion.button>
+                      </motion.a>
 
                       <div className="mt-4 flex flex-wrap items-center justify-center gap-6">
                         {project.liveUrl && (
@@ -240,7 +289,7 @@ export function ProjectsSection({ onRequestDemo }: ProjectsSectionProps) {
                             whileHover={SPRING_LINK_HOVER}
                             whileTap={SPRING_LINK_TAP}
                             transition={SPRING_LINK_TRANSITION}
-                            className="group/link inline-flex flex-col items-center font-hand text-lg font-bold tracking-wider text-black"
+                            className="group/link inline-flex flex-col items-center font-hand text-lg font-bold tracking-wider text-[var(--theme-surface-text)]"
                           >
                             <span className="inline-flex items-center gap-1">
                               {t.projects.openLiveCta}
@@ -260,22 +309,22 @@ export function ProjectsSection({ onRequestDemo }: ProjectsSectionProps) {
                             whileHover={SPRING_LINK_HOVER}
                             whileTap={SPRING_LINK_TAP}
                             transition={SPRING_LINK_TRANSITION}
-                            className="group/link inline-flex flex-col items-center font-hand text-lg font-bold tracking-wider text-black"
+                            className="group/link inline-flex flex-col items-center font-hand text-lg font-bold tracking-wider text-[var(--theme-surface-text)]"
                           >
                             <span className="inline-flex items-center gap-1">
                               <Github className="h-4 w-4" />
                               {t.projects.viewSourceCta}
                             </span>
                             <WavyUnderline
-                              color="#14213D"
+                              color="var(--theme-surface-accent)"
                               className="mt-0.5 w-24"
                             />
                           </motion.a>
                         ) : (
-                          <span className="inline-flex flex-col items-center font-hand text-lg font-bold tracking-wider text-[#14213D]">
+                          <span className="inline-flex flex-col items-center font-hand text-lg font-bold tracking-wider text-[var(--theme-surface-accent)]">
                             <span>{t.projects.inDevelopment}</span>
                             <WavyUnderline
-                              color="#14213D"
+                              color="var(--theme-surface-accent)"
                               className="mt-0.5 w-28"
                             />
                           </span>
@@ -290,12 +339,12 @@ export function ProjectsSection({ onRequestDemo }: ProjectsSectionProps) {
         </motion.div>
       </div>
 
-      {/* Bottom torn-paper transition into pure white editorial band */}
-      <TornPaperEdge fill="#FFFFFF" position="bottom" />
+      {/* Bottom torn-paper transition into paper editorial band */}
+      <TornPaperEdge fill="var(--theme-band-paper-bg)" position="bottom" />
 
       <ProjectModal
         project={activeProject}
-        onClose={() => setActiveProject(null)}
+        onClose={closeProject}
         onRequestDemo={onRequestDemo}
       />
     </section>

@@ -34,6 +34,7 @@ import {
   SPRING_LINK_TRANSITION,
 } from '../utils/motionPresets';
 import { TapeStrip } from './TactileMotifs';
+import { SECTION_SEO } from '../utils/seo';
 
 const CONFETTI_COLORS = ['#FCA311', '#14213D', '#000000', '#E5E5E5', '#FFFFFF'];
 
@@ -249,11 +250,15 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
   return (
     <section
       id="contact"
-      className="relative overflow-x-clip scroll-mt-24 bg-white-paper py-16 text-black sm:py-24"
+      itemScope
+      itemType="https://schema.org/ContactPage"
+      className="relative overflow-x-clip scroll-mt-24 bg-white-paper py-16 text-[var(--theme-surface-text)] sm:py-24"
     >
+      <meta itemProp="name" content={SECTION_SEO.contact.name} />
+      <meta itemProp="description" content={SECTION_SEO.contact.description} />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Signature Kiki giant framed brutalist white container */}
-        <div className="border-[3px] border-black bg-white p-6 brutal-shadow-lg sm:p-10 lg:p-14">
+        {/* Signature Kiki giant framed brutalist container */}
+        <div className="border-[3px] border-[var(--theme-border)] bg-[var(--theme-surface)] p-6 brutal-shadow-lg sm:p-10 lg:p-14">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             {/* Left column: Hand-drawn icon + bold headline + validated direct contact form */}
             <div ref={formColumnRef} className="lg:col-span-7">
@@ -262,16 +267,16 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                 <span className="inline-flex h-12 w-12 -rotate-3 items-center justify-center border-2 border-black bg-[#FCA311] brutal-shadow-sm">
                   <Mail className="h-6 w-6 stroke-[2.2] text-black" />
                 </span>
-                <span className="font-hand text-2xl font-bold text-[#14213D]">
+                <span className="font-hand text-2xl font-bold text-[var(--theme-surface-accent)]">
                   {t.contact.eyebrow}
                 </span>
               </div>
 
-              <h2 className="font-display text-4xl uppercase leading-[0.98] text-black sm:text-5xl lg:text-[3.4rem]">
+              <h2 className="font-display text-4xl uppercase leading-[0.98] text-[var(--theme-surface-text)] sm:text-5xl lg:text-[3.4rem]">
                 {t.contact.heading}
               </h2>
 
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-black/80 sm:text-base">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--theme-surface-muted)] sm:text-base">
                 {t.contact.subtitle}
               </p>
 
@@ -280,19 +285,19 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                   role="status"
                   aria-live="polite"
                   data-testid="contact-receipt"
-                  className="mt-7 border-[2.5px] border-black bg-[#E5E5E5]/45 p-6 brutal-shadow-sm"
+                  className="mt-7 border-[2.5px] border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] p-6 brutal-shadow-sm"
                 >
                   <div className="flex items-start gap-3">
                     <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center border-2 border-black bg-[#FCA311] text-black">
                       <CheckCircle2 className="h-5 w-5 stroke-[2.5]" />
                     </span>
                     <div>
-                      <p className="font-display text-2xl uppercase leading-none text-black">
+                      <p className="font-display text-2xl uppercase leading-none text-[var(--theme-surface-text)]">
                         {t.contact.deliveredTitle}
                       </p>
-                      <p className="mt-2 text-sm leading-relaxed text-black/85">
+                      <p className="mt-2 text-sm leading-relaxed text-[var(--theme-surface-muted)]">
                         {t.contact.deliveredThanks}{' '}
-                        <strong className="font-bold text-black">
+                        <strong className="font-bold text-[var(--theme-surface-text)]">
                           {receipt.senderName}
                         </strong>
                         !{' '}
@@ -303,21 +308,21 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                       </p>
                       <p
                         dir="ltr"
-                        className="mt-2 font-mono text-xs font-bold uppercase tracking-wider text-[#14213D]"
+                        className="mt-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--theme-surface-accent)]"
                       >
                         REF: {receipt.id}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-4 border-t-2 border-dashed border-black/20 pt-4">
+                  <div className="mt-6 flex flex-wrap items-center gap-4 border-t-2 border-dashed border-[var(--theme-divider)] pt-4">
                     <motion.button
                       type="button"
                       onClick={() => setReceipt(null)}
                       whileHover={SPRING_BUTTON_HOVER}
                       whileTap={SPRING_BUTTON_TAP}
                       transition={SPRING_BUTTON_TRANSITION}
-                      className="brutal-btn inline-flex items-center gap-2 border-2 border-black bg-[#14213D] px-5 py-2.5 font-display text-sm uppercase tracking-wider text-[#FCA311] brutal-shadow-sm"
+                      className="brutal-btn inline-flex items-center gap-2 border-2 border-[var(--theme-border)] bg-[#FCA311] px-5 py-2.5 font-display text-sm uppercase tracking-wider text-black brutal-shadow-sm"
                     >
                       <RotateCcw className="h-4 w-4" />
                       <span>{t.contact.sendAnother}</span>
@@ -328,7 +333,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                       whileHover={SPRING_LINK_HOVER}
                       whileTap={SPRING_LINK_TAP}
                       transition={SPRING_LINK_TRANSITION}
-                      className="inline-block font-hand text-xl font-bold text-[#14213D] underline decoration-[#FCA311] decoration-2 underline-offset-4 hover:text-black"
+                      className="inline-block font-hand text-xl font-bold text-[var(--theme-surface-accent)] underline decoration-[#FCA311] decoration-2 underline-offset-4 hover:text-[var(--theme-surface-text)]"
                     >
                       {t.contact.openMailCopy}
                     </motion.a>
@@ -358,7 +363,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block font-display text-sm uppercase tracking-wider text-black"
+                        className="block font-display text-sm uppercase tracking-wider text-[var(--theme-surface-text)]"
                       >
                         {t.contact.nameLabel}
                       </label>
@@ -378,12 +383,12 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                         }}
                         placeholder="Abdul Rahman"
                         aria-invalid={Boolean(errors.name)}
-                        className="mt-1.5 w-full border-2 border-black bg-white px-3.5 py-2.5 text-sm font-medium text-black placeholder:text-black/40 focus:border-[#14213D] focus:bg-[#E5E5E5]/25 focus:outline-none"
+                        className="mt-1.5 w-full border-2 border-[var(--theme-border)] bg-[var(--theme-input-bg)] px-3.5 py-2.5 text-sm font-medium text-[var(--theme-input-text)] placeholder:text-[var(--theme-input-placeholder)] focus:border-[#FCA311] focus:bg-[var(--theme-input-focus-bg)] focus:outline-none"
                       />
                       {errors.name && (
                         <p
                           role="alert"
-                          className="mt-1 text-xs font-semibold text-[#14213D]"
+                          className="mt-1 text-xs font-semibold text-[var(--theme-surface-accent)]"
                         >
                           {errors.name}
                         </p>
@@ -393,7 +398,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="block font-display text-sm uppercase tracking-wider text-black"
+                        className="block font-display text-sm uppercase tracking-wider text-[var(--theme-surface-text)]"
                       >
                         {t.contact.emailLabel}
                       </label>
@@ -417,12 +422,12 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                         }}
                         placeholder="you@company.com"
                         aria-invalid={Boolean(errors.email)}
-                        className="mt-1.5 w-full border-2 border-black bg-white px-3.5 py-2.5 text-sm font-medium text-black placeholder:text-black/40 focus:border-[#14213D] focus:bg-[#E5E5E5]/25 focus:outline-none"
+                        className="mt-1.5 w-full border-2 border-[var(--theme-border)] bg-[var(--theme-input-bg)] px-3.5 py-2.5 text-sm font-medium text-[var(--theme-input-text)] placeholder:text-[var(--theme-input-placeholder)] focus:border-[#FCA311] focus:bg-[var(--theme-input-focus-bg)] focus:outline-none"
                       />
                       {errors.email && (
                         <p
                           role="alert"
-                          className="mt-1 text-xs font-semibold text-[#14213D]"
+                          className="mt-1 text-xs font-semibold text-[var(--theme-surface-accent)]"
                         >
                           {errors.email}
                         </p>
@@ -433,7 +438,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                   <div>
                     <label
                       htmlFor="contact-subject"
-                      className="block font-display text-sm uppercase tracking-wider text-black"
+                      className="block font-display text-sm uppercase tracking-wider text-[var(--theme-surface-text)]"
                     >
                       {t.contact.topicLabel}
                     </label>
@@ -449,14 +454,14 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                         }))
                       }
                       placeholder={t.contact.topicPlaceholder}
-                      className="mt-1.5 w-full border-2 border-black bg-white px-3.5 py-2.5 text-sm font-medium text-black placeholder:text-black/40 focus:border-[#14213D] focus:bg-[#E5E5E5]/25 focus:outline-none"
+                      className="mt-1.5 w-full border-2 border-[var(--theme-border)] bg-[var(--theme-input-bg)] px-3.5 py-2.5 text-sm font-medium text-[var(--theme-input-text)] placeholder:text-[var(--theme-input-placeholder)] focus:border-[#FCA311] focus:bg-[var(--theme-input-focus-bg)] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="block font-display text-sm uppercase tracking-wider text-black"
+                      className="block font-display text-sm uppercase tracking-wider text-[var(--theme-surface-text)]"
                     >
                       {t.contact.messageLabel}
                     </label>
@@ -479,12 +484,12 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                       }}
                       placeholder={t.contact.messagePlaceholder}
                       aria-invalid={Boolean(errors.message)}
-                      className="mt-1.5 w-full resize-none border-2 border-black bg-white px-3.5 py-2.5 text-sm font-medium text-black placeholder:text-black/40 focus:border-[#14213D] focus:bg-[#E5E5E5]/25 focus:outline-none"
+                      className="mt-1.5 w-full resize-none border-2 border-[var(--theme-border)] bg-[var(--theme-input-bg)] px-3.5 py-2.5 text-sm font-medium text-[var(--theme-input-text)] placeholder:text-[var(--theme-input-placeholder)] focus:border-[#FCA311] focus:bg-[var(--theme-input-focus-bg)] focus:outline-none"
                     />
                     {errors.message && (
                       <p
                         role="alert"
-                        className="mt-1 text-xs font-semibold text-[#14213D]"
+                        className="mt-1 text-xs font-semibold text-[var(--theme-surface-accent)]"
                       >
                         {errors.message}
                       </p>
@@ -495,16 +500,16 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                     <div
                       role="alert"
                       data-testid="contact-server-error"
-                      className="flex flex-col gap-2 border-2 border-black bg-[#FCA311]/25 px-3.5 py-3 text-xs font-semibold text-black sm:flex-row sm:items-center sm:justify-between"
+                      className="flex flex-col gap-2 border-2 border-[var(--theme-border)] bg-[#FCA311]/20 px-3.5 py-3 text-xs font-semibold text-[var(--theme-surface-text)] sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="flex items-start gap-2.5">
-                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#14213D]" />
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--theme-surface-accent)]" />
                         <span>{serverError}</span>
                       </div>
                       {errorMailto && (
                         <a
                           href={errorMailto}
-                          className="inline-flex shrink-0 items-center gap-1 border-2 border-black bg-white px-2.5 py-1 font-display text-[11px] uppercase tracking-wider text-black brutal-shadow-sm hover:bg-[#FCA311]"
+                          className="inline-flex shrink-0 items-center gap-1 border-2 border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] px-2.5 py-1 font-display text-[11px] uppercase tracking-wider text-[var(--theme-surface-text)] brutal-shadow-sm hover:bg-[#FCA311] hover:text-black"
                         >
                           <span>{t.contact.openMailCopy}</span>
                         </a>
@@ -519,7 +524,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                       whileHover={isSubmitting ? undefined : SPRING_BUTTON_HOVER}
                       whileTap={isSubmitting ? undefined : SPRING_BUTTON_TAP}
                       transition={SPRING_BUTTON_TRANSITION}
-                      className="brutal-btn inline-flex items-center gap-2 border-2 border-black bg-[#14213D] px-6 py-3 font-display text-base uppercase tracking-wider text-[#FCA311] brutal-shadow-sm disabled:opacity-60"
+                      className="brutal-btn inline-flex items-center gap-2 border-2 border-[var(--theme-border)] bg-[#FCA311] px-6 py-3 font-display text-base uppercase tracking-wider text-black brutal-shadow-sm disabled:opacity-60"
                     >
                       {isSubmitting ? (
                         <>
@@ -566,12 +571,12 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                     whileHover={SPRING_BUTTON_HOVER}
                     whileTap={SPRING_BUTTON_TAP}
                     transition={SPRING_BUTTON_TRANSITION}
-                    className="brutal-btn flex w-full items-center justify-between gap-2 border-2 border-black bg-white px-4 py-3 text-start font-display text-sm uppercase tracking-wider text-black brutal-shadow-sm"
+                    className="brutal-btn flex w-full items-center justify-between gap-2 border-2 border-black bg-[var(--theme-surface-elevated)] px-4 py-3 text-start font-display text-sm uppercase tracking-wider text-[var(--theme-surface-text)] brutal-shadow-sm"
                   >
                     <span dir="ltr" className="truncate">
                       {PROFILE.email}
                     </span>
-                    <span className="inline-flex shrink-0 items-center gap-1 text-[#14213D]">
+                    <span className="inline-flex shrink-0 items-center gap-1 text-[var(--theme-surface-accent)]">
                       {copiedEmail ? (
                         <>
                           <Check className="h-4 w-4" />
@@ -596,7 +601,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                     whileHover={SPRING_BUTTON_HOVER}
                     whileTap={SPRING_BUTTON_TAP}
                     transition={SPRING_BUTTON_TRANSITION}
-                    className="brutal-btn flex items-center justify-between border-2 border-black bg-white px-3.5 py-2.5 text-sm font-bold text-black brutal-shadow-sm"
+                    className="brutal-btn flex items-center justify-between border-2 border-black bg-[var(--theme-surface-elevated)] px-3.5 py-2.5 text-sm font-bold text-[var(--theme-surface-text)] brutal-shadow-sm"
                   >
                     <span dir="ltr" className="inline-flex items-center gap-2">
                       <Github className="h-4 w-4" />
@@ -612,7 +617,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                     whileHover={SPRING_BUTTON_HOVER}
                     whileTap={SPRING_BUTTON_TAP}
                     transition={SPRING_BUTTON_TRANSITION}
-                    className="brutal-btn flex items-center justify-between border-2 border-black bg-white px-3.5 py-2.5 text-sm font-bold text-black brutal-shadow-sm"
+                    className="brutal-btn flex items-center justify-between border-2 border-black bg-[var(--theme-surface-elevated)] px-3.5 py-2.5 text-sm font-bold text-[var(--theme-surface-text)] brutal-shadow-sm"
                   >
                     <span dir="ltr" className="inline-flex items-center gap-2">
                       <Linkedin className="h-4 w-4" />

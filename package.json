@@ -9,7 +9,7 @@
     "start": "node server.ts",
     "preview": "vite preview --port=3000 --host=0.0.0.0",
     "lint": "tsc --noEmit",
-    "test": "tsx --test src/utils/portfolioLogic.test.ts src/utils/cursorLogic.test.ts src/i18n/translations.test.ts src/utils/soundLogic.test.ts api/contact.test.ts"
+    "test": "tsx --test src/utils/portfolioLogic.test.ts src/utils/cursorLogic.test.ts src/i18n/translations.test.ts src/utils/soundLogic.test.ts src/utils/seo.test.ts src/utils/themeLogic.test.ts api/contact.test.ts"
   },
   "dependencies": {
     "@types/canvas-confetti": "^1.9.0",

@@ -16,14 +16,20 @@ import {
   SPRING_SUBTLE_TAP,
 } from '../utils/motionPresets';
 
+import { SECTION_SEO } from '../utils/seo';
+
 export function HeroSection() {
   const { t, isRtl } = useLanguage();
 
   return (
     <section
       id="top"
+      itemScope
+      itemType="https://schema.org/WebPageElement"
       className="relative overflow-x-clip bg-ink-paper pt-20 text-white sm:pt-22"
     >
+      <meta itemProp="name" content={SECTION_SEO.top.name} />
+      <meta itemProp="description" content={SECTION_SEO.top.description} />
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6 lg:px-8 lg:pb-12 lg:pt-5">
         {/* Clean unboxed editorial metadata strip */}
         <motion.div
@@ -225,17 +231,17 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Organic torn-paper edge into crisp white/platinum marquee ribbon */}
-      <TornPaperEdge fill="#FFFFFF" position="bottom" />
+      {/* Organic torn-paper edge into crisp marquee ribbon */}
+      <TornPaperEdge fill="var(--theme-marquee-bg)" position="bottom" />
 
       <div
         dir="ltr"
-        className="marquee-container overflow-hidden border-b-[3px] border-black bg-white py-3 text-black"
+        className="marquee-container overflow-hidden border-b-[3px] border-[var(--theme-border)] bg-[var(--theme-marquee-bg)] py-3 text-[var(--theme-marquee-text)] transition-colors duration-200"
       >
         <div className="animate-marquee flex w-max items-center gap-8">
           {[...t.hero.marqueeItems, ...t.hero.marqueeItems].map((item, idx) => (
             <div key={`${item}-${idx}`} className="flex items-center gap-8">
-              <span className="font-display text-lg uppercase tracking-wider text-black sm:text-xl">
+              <span className="font-display text-lg uppercase tracking-wider text-[var(--theme-marquee-text)] sm:text-xl">
                 {item}
               </span>
               <span

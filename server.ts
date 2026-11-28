@@ -67,14 +67,37 @@ async function sendViaGmailSmtp(payload: {
   subject: string;
   message: string;
 }): Promise<boolean> {
-  const smtpUser = process.env.GMAIL_SMTP_USER?.trim() || DEFAULT_RECIPIENT;
-  const smtpPass = process.env.GMAIL_SMTP_APP_PASSWORD?.replace(/\s+/g, '').trim();
+  const rawSmtpUser =
+    process.env.GMAIL_SMTP_USER ||
+    process.env.GMAIL_USER ||
+    process.env.SMTP_USER ||
+    process.env.EMAIL_USER;
+  const smtpUser =
+    rawSmtpUser?.replace(/^["']|["']$/g, '').trim() || DEFAULT_RECIPIENT;
+
+  const rawSmtpPass =
+    process.env.GMAIL_SMTP_APP_PASSWORD ||
+    process.env.GMAIL_APP_PASSWORD ||
+    process.env.GOOGLE_APP_PASSWORD ||
+    process.env.EMAIL_APP_PASSWORD ||
+    process.env.APP_PASSWORD ||
+    process.env.SMTP_APP_PASSWORD ||
+    process.env.SMTP_PASSWORD ||
+    process.env.SMTP_PASS ||
+    process.env.GMAIL_PASSWORD ||
+    process.env.GMAIL_PASS;
+  const smtpPass = rawSmtpPass
+    ?.replace(/^["']|["']$/g, '')
+    .replace(/\s+/g, '')
+    .trim();
 
   if (!smtpPass) {
     return false;
   }
 
-  const recipient = process.env.CONTACT_TO_EMAIL?.trim() || smtpUser;
+  const recipient =
+    process.env.CONTACT_TO_EMAIL?.replace(/^["']|["']$/g, '').trim() ||
+    smtpUser;
   const emailSubject = `[Portfolio ${payload.id}] ${payload.subject || 'New Inquiry'}`;
   const textBody = [
     `Reference: ${payload.id}`,

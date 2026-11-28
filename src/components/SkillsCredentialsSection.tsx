@@ -47,6 +47,7 @@ import {
   SPRING_LINK_TAP,
   SPRING_LINK_TRANSITION,
 } from '../utils/motionPresets';
+import { SECTION_SEO } from '../utils/seo';
 
 const SKILL_TAB_IDS: SkillGroupId[] = [
   'All',
@@ -156,12 +157,16 @@ export function SkillsCredentialsSection() {
 
   return (
     <>
-      {/* PART A: TECHNICAL TOOLKIT ON TEXTURED PRUSSIAN NAVY BAND */}
+      {/* PART A: TECHNICAL TOOLKIT ON TEXTURED PRUSSIAN NAVY / OBSIDIAN BAND */}
       <section
         id="skills"
+        itemScope
+        itemType="https://schema.org/WebPageElement"
         className="relative overflow-x-clip scroll-mt-24 bg-navy-paper text-white"
       >
-        <TornPaperEdge fill="#FFFFFF" position="top" />
+        <meta itemProp="name" content={SECTION_SEO.skills.name} />
+        <meta itemProp="description" content={SECTION_SEO.skills.description} />
+        <TornPaperEdge fill="var(--theme-band-paper-bg)" position="top" />
 
         <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8 lg:pt-24">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -216,10 +221,10 @@ export function SkillsCredentialsSection() {
                   whileHover={SPRING_BUTTON_HOVER}
                   whileTap={SPRING_BUTTON_TAP}
                   transition={SPRING_BUTTON_TRANSITION}
-                  className={`brutal-btn inline-flex items-center gap-2 border-2 border-black px-4 py-2 font-hand text-xl font-bold tracking-wide brutal-shadow-sm ${
+                  className={`brutal-btn inline-flex items-center gap-2 border-2 border-[var(--theme-border)] px-4 py-2 font-hand text-xl font-bold tracking-wide brutal-shadow-sm ${
                     isSelected
                       ? 'bg-[#FCA311] text-black'
-                      : 'bg-white text-black hover:bg-[#E5E5E5]'
+                      : 'bg-[var(--theme-surface)] text-[var(--theme-surface-text)] hover:bg-[var(--theme-surface-elevated)]'
                   }`}
                 >
                   <span>{t.skills.tabs[tabId]}</span>
@@ -229,7 +234,7 @@ export function SkillsCredentialsSection() {
             })}
           </div>
 
-          {/* Paper-clipped brutalist white sheets */}
+          {/* Paper-clipped brutalist skill sheets */}
           <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2">
             {visibleSkillGroups.map((group, idx) => {
               const localizedGroup = t.skills.groups[group.id];
@@ -241,28 +246,28 @@ export function SkillsCredentialsSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.28, delay: idx * 0.05 }}
-                  className="relative border-[2.5px] border-black bg-white p-6 pt-7 text-black brutal-shadow"
+                  className="relative border-[2.5px] border-[var(--theme-border)] bg-[var(--theme-surface)] p-6 pt-7 text-[var(--theme-surface-text)] brutal-shadow"
                 >
                   <TapeStrip
                     color="#FCA311"
                     className="absolute -top-2.5 end-6 rotate-2 border border-black"
                   />
 
-                  <div className="flex items-baseline justify-between gap-4 border-b-2 border-dashed border-[#E5E5E5] pb-4">
+                  <div className="flex items-baseline justify-between gap-4 border-b-2 border-dashed border-[var(--theme-divider)] pb-4">
                     <div>
-                      <span className="font-hand text-lg font-bold text-[#14213D]">
+                      <span className="font-hand text-lg font-bold text-[var(--theme-surface-accent)]">
                         {t.skills.sheetLabel} {group.index}
                       </span>
-                      <h3 className="font-display text-3xl uppercase leading-none text-black">
+                      <h3 className="font-display text-3xl uppercase leading-none text-[var(--theme-surface-text)]">
                         {localizedGroup?.title ?? group.title}
                       </h3>
                     </div>
-                    <span className="shrink-0 font-display text-lg text-[#14213D] tabular-nums">
+                    <span className="shrink-0 font-display text-lg text-[var(--theme-surface-accent)] tabular-nums">
                       {group.items.length} {t.skills.toolsUnit}
                     </span>
                   </div>
 
-                  <p className="mt-3 text-sm leading-relaxed text-black/75">
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--theme-surface-muted)]">
                     {localizedGroup?.description ?? group.description}
                   </p>
 
@@ -279,7 +284,7 @@ export function SkillsCredentialsSection() {
                           className={`flex items-center gap-2 text-sm font-semibold transition-colors ${
                             isHighlighted
                               ? '-mx-1.5 bg-[#FCA311] px-1.5 py-0.5 text-black'
-                              : 'text-black'
+                              : 'text-[var(--theme-surface-text)]'
                           }`}
                         >
                           <Check
@@ -301,38 +306,48 @@ export function SkillsCredentialsSection() {
           <GitHubActivityCard />
         </div>
 
-        {/* Torn edge transitioning directly into the Amber Credentials Deck band */}
-        <TornPaperEdge fill="#FCA311" position="bottom" />
+        {/* Torn edge transitioning directly into the Credentials Deck band */}
+        <TornPaperEdge fill="var(--theme-band-amber-bg)" position="bottom" />
       </section>
 
-      {/* PART B: INTERACTIVE FLICKABLE CREDENTIALS DECK — EXACT KIKI "WORD ON THE STREET" TRIBUTE */}
+      {/* PART B: INTERACTIVE FLICKABLE CREDENTIALS DECK */}
       <section
         id="credentials"
-        className="relative overflow-x-clip scroll-mt-24 bg-amber-paper text-black"
+        itemScope
+        itemType="https://schema.org/WebPageElement"
+        className="relative overflow-x-clip scroll-mt-24 bg-amber-paper text-[var(--theme-band-amber-text)]"
         onKeyDown={(e) => {
           if (e.key === 'ArrowRight') handleNextCard();
           if (e.key === 'ArrowLeft') handlePrevCard();
         }}
       >
+        <meta itemProp="name" content={SECTION_SEO.credentials.name} />
+        <meta
+          itemProp="description"
+          content={SECTION_SEO.credentials.description}
+        />
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           {/* Header with playful hand-drawn callout */}
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="font-hand text-2xl font-bold tracking-wide text-[#14213D]">
+              <p className="font-hand text-2xl font-bold tracking-wide text-[var(--theme-band-amber-eyebrow)]">
                 {t.credentials.eyebrow}
               </p>
-              <h2 className="mt-1 font-display text-5xl uppercase leading-[0.98] text-black sm:text-6xl lg:text-7xl">
+              <h2 className="mt-1 font-display text-5xl uppercase leading-[0.98] text-[var(--theme-band-amber-text)] sm:text-6xl lg:text-7xl">
                 {t.credentials.heading}
               </h2>
             </div>
 
             <div className="hidden items-center gap-2 md:flex">
-              <p className="font-hand text-2xl font-bold leading-tight text-black">
+              <p className="font-hand text-2xl font-bold leading-tight text-[var(--theme-band-amber-text)]">
                 {t.credentials.noteTop}
                 <br />
                 {t.credentials.noteBottom}
               </p>
-              <CurvedHandArrow className="h-12 w-12 text-black" />
+              <CurvedHandArrow
+                color="currentColor"
+                className="h-12 w-12 text-[var(--theme-band-amber-text)]"
+              />
             </div>
           </div>
 
@@ -355,10 +370,10 @@ export function SkillsCredentialsSection() {
                   whileHover={SPRING_BUTTON_HOVER}
                   whileTap={SPRING_BUTTON_TAP}
                   transition={SPRING_BUTTON_TRANSITION}
-                  className={`brutal-btn inline-flex items-center gap-2 border-2 border-black px-4 py-2 font-hand text-xl font-bold tracking-wide brutal-shadow-sm ${
+                  className={`brutal-btn inline-flex items-center gap-2 border-2 border-[var(--theme-border)] px-4 py-2 font-hand text-xl font-bold tracking-wide brutal-shadow-sm ${
                     isSelected
-                      ? 'bg-black text-[#FCA311]'
-                      : 'bg-white text-black hover:bg-[#14213D] hover:text-white'
+                      ? 'bg-[var(--theme-band-amber-eyebrow)] text-[var(--theme-surface-elevated)]'
+                      : 'bg-[var(--theme-surface-elevated)] text-[var(--theme-surface-text)] hover:bg-[#FCA311] hover:text-black'
                   }`}
                 >
                   <span>{t.credentials.categories[category]}</span>
@@ -386,14 +401,14 @@ export function SkillsCredentialsSection() {
                   filteredDeck.length > 1 ? { x: 1, scale: 0.96 } : undefined
                 }
                 transition={SPRING_BUTTON_TRANSITION}
-                className="group flex flex-col items-center gap-2 text-center font-display text-base uppercase leading-tight tracking-wider text-black disabled:opacity-40"
+                className="group flex flex-col items-center gap-2 text-center font-display text-base uppercase leading-tight tracking-wider text-[var(--theme-band-amber-text)] disabled:opacity-40"
               >
                 <span>
                   {t.credentials.backTop}
                   <br />
                   {t.credentials.backBottom}
                 </span>
-                <span className="inline-flex h-10 w-10 items-center justify-center border-2 border-black bg-white brutal-shadow-sm transition-colors group-hover:bg-black group-hover:text-[#FCA311]">
+                <span className="inline-flex h-10 w-10 items-center justify-center border-2 border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] text-[var(--theme-surface-text)] brutal-shadow-sm transition-colors group-hover:bg-[var(--theme-band-amber-eyebrow)] group-hover:text-[var(--theme-surface-elevated)]">
                   <ArrowLeft
                     className={`h-5 w-5 ${isRtl ? 'rotate-180' : ''}`}
                   />
@@ -406,11 +421,11 @@ export function SkillsCredentialsSection() {
               {/* Fanned background sheets underneath the active card */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-3 bottom-2 top-5 -rotate-[2.2deg] border-[2.5px] border-black bg-[#E5E5E5]"
+                className="pointer-events-none absolute inset-x-3 bottom-2 top-5 -rotate-[2.2deg] border-[2.5px] border-[var(--theme-border)] bg-[var(--theme-surface)]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-2 bottom-3 top-4 rotate-[1.4deg] border-[2.5px] border-black bg-white"
+                className="pointer-events-none absolute inset-x-2 bottom-3 top-4 rotate-[1.4deg] border-[2.5px] border-[var(--theme-border)] bg-[var(--theme-surface-elevated)]"
               />
 
               {/* Active foreground note card */}
@@ -432,16 +447,16 @@ export function SkillsCredentialsSection() {
                         rotate: direction > 0 ? -1.5 : 1.5,
                       }}
                       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      className="relative flex min-h-[290px] flex-col justify-between border-[2.5px] border-black bg-white p-6 brutal-shadow-lg sm:min-h-[300px] sm:p-9"
+                      className="relative flex min-h-[290px] flex-col justify-between border-[2.5px] border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] p-6 text-[var(--theme-surface-text)] brutal-shadow-lg sm:min-h-[300px] sm:p-9"
                     >
                       <div>
-                        <span className="inline-block border-2 border-black bg-[#14213D] px-2.5 py-0.5 font-display text-xs uppercase tracking-wider text-[#FCA311]">
+                        <span className="inline-block border-2 border-[var(--theme-border)] bg-[#14213D] px-2.5 py-0.5 font-display text-xs uppercase tracking-wider text-[#FCA311]">
                           {localizedCredential?.category ??
                             currentCredential.category}
                         </span>
 
-                        <h3 className="mt-4 font-hand text-3xl font-bold leading-snug text-black sm:text-[2.25rem]">
-                          <MarkerHighlight color="#FCA311">
+                        <h3 className="mt-4 font-hand text-3xl font-bold leading-snug text-[var(--theme-surface-text)] sm:text-[2.25rem]">
+                          <MarkerHighlight color="var(--theme-highlight-bg)">
                             &ldquo;
                             {localizedCredential?.title ??
                               currentCredential.title}
@@ -449,16 +464,16 @@ export function SkillsCredentialsSection() {
                           </MarkerHighlight>
                         </h3>
 
-                        <p className="mt-4 text-sm leading-relaxed text-black/80 sm:text-base">
+                        <p className="mt-4 text-sm leading-relaxed text-[var(--theme-surface-muted)] sm:text-base">
                           {localizedCredential?.description ??
                             currentCredential.description}
                         </p>
                       </div>
 
-                      <div className="mt-6 border-t-2 border-dashed border-[#E5E5E5] pt-4">
+                      <div className="mt-6 border-t-2 border-dashed border-[var(--theme-divider)] pt-4">
                         <div className="flex flex-wrap items-center justify-between gap-4">
                           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                            <span className="font-display text-xl uppercase tracking-wide text-black">
+                            <span className="font-display text-xl uppercase tracking-wide text-[var(--theme-surface-text)]">
                               {currentCredential.issuer}
                             </span>
                             {currentCredential.dossier ? (
@@ -485,7 +500,7 @@ export function SkillsCredentialsSection() {
                                   whileHover={SPRING_LINK_HOVER}
                                   whileTap={SPRING_LINK_TAP}
                                   transition={SPRING_LINK_TRANSITION}
-                                  className="inline-flex items-center gap-1 font-hand text-xl font-bold text-[#14213D] underline decoration-[#FCA311] decoration-2 underline-offset-4 hover:text-black"
+                                  className="inline-flex items-center gap-1 font-hand text-xl font-bold text-[var(--theme-surface-accent)] underline decoration-[#FCA311] decoration-2 underline-offset-4 hover:text-[var(--theme-surface-text)]"
                                 >
                                   <span>{t.credentials.ipIndiaSearch}</span>
                                   <ArrowUpRight className="h-4 w-4" />
@@ -500,7 +515,7 @@ export function SkillsCredentialsSection() {
                                   whileHover={SPRING_LINK_HOVER}
                                   whileTap={SPRING_LINK_TAP}
                                   transition={SPRING_LINK_TRANSITION}
-                                  className="inline-flex items-center gap-1 font-hand text-xl font-bold text-[#14213D] underline decoration-[#FCA311] decoration-2 underline-offset-4 hover:text-black"
+                                  className="inline-flex items-center gap-1 font-hand text-xl font-bold text-[var(--theme-surface-accent)] underline decoration-[#FCA311] decoration-2 underline-offset-4 hover:text-[var(--theme-surface-text)]"
                                 >
                                   <span>{t.credentials.verifyCredential}</span>
                                   <ArrowUpRight className="h-4 w-4" />
@@ -512,7 +527,7 @@ export function SkillsCredentialsSection() {
                           <span
                             aria-live="polite"
                             dir="ltr"
-                            className="font-hand text-2xl font-bold text-black/75 tabular-nums"
+                            className="font-hand text-2xl font-bold text-[var(--theme-surface-subtle)] tabular-nums"
                           >
                             {safeIndex + 1} / {filteredDeck.length}
                           </span>
@@ -540,14 +555,14 @@ export function SkillsCredentialsSection() {
                   filteredDeck.length > 1 ? { x: -1, scale: 0.96 } : undefined
                 }
                 transition={SPRING_BUTTON_TRANSITION}
-                className="group flex flex-col items-center gap-2 text-center font-display text-base uppercase leading-tight tracking-wider text-black disabled:opacity-40"
+                className="group flex flex-col items-center gap-2 text-center font-display text-base uppercase leading-tight tracking-wider text-[var(--theme-band-amber-text)] disabled:opacity-40"
               >
                 <span>
                   {t.credentials.nextTop}
                   <br />
                   {t.credentials.nextBottom}
                 </span>
-                <span className="inline-flex h-10 w-10 items-center justify-center border-2 border-black bg-white brutal-shadow-sm transition-colors group-hover:bg-black group-hover:text-[#FCA311]">
+                <span className="inline-flex h-10 w-10 items-center justify-center border-2 border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] text-[var(--theme-surface-text)] brutal-shadow-sm transition-colors group-hover:bg-[var(--theme-band-amber-eyebrow)] group-hover:text-[var(--theme-surface-elevated)]">
                   <ArrowRight
                     className={`h-5 w-5 ${isRtl ? 'rotate-180' : ''}`}
                   />
@@ -570,7 +585,7 @@ export function SkillsCredentialsSection() {
                   filteredDeck.length > 1 ? SPRING_BUTTON_TAP : undefined
                 }
                 transition={SPRING_BUTTON_TRANSITION}
-                className="brutal-btn inline-flex items-center gap-1.5 border-2 border-black bg-white px-4 py-2 font-display text-sm uppercase tracking-wider text-black brutal-shadow-sm disabled:opacity-40"
+                className="brutal-btn inline-flex items-center gap-1.5 border-2 border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] px-4 py-2 font-display text-sm uppercase tracking-wider text-[var(--theme-surface-text)] brutal-shadow-sm disabled:opacity-40"
               >
                 <ArrowLeft className={`h-4 w-4 ${isRtl ? 'rotate-180' : ''}`} />
                 <span>{t.credentials.prevShort}</span>
@@ -586,7 +601,7 @@ export function SkillsCredentialsSection() {
                   filteredDeck.length > 1 ? SPRING_BUTTON_TAP : undefined
                 }
                 transition={SPRING_BUTTON_TRANSITION}
-                className="brutal-btn inline-flex items-center gap-1.5 border-2 border-black bg-white px-4 py-2 font-display text-sm uppercase tracking-wider text-black brutal-shadow-sm disabled:opacity-40"
+                className="brutal-btn inline-flex items-center gap-1.5 border-2 border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] px-4 py-2 font-display text-sm uppercase tracking-wider text-[var(--theme-surface-text)] brutal-shadow-sm disabled:opacity-40"
               >
                 <span>{t.credentials.nextShort}</span>
                 <ArrowRight
@@ -601,7 +616,7 @@ export function SkillsCredentialsSection() {
               whileHover={SPRING_LINK_HOVER}
               whileTap={SPRING_LINK_TAP}
               transition={SPRING_LINK_TRANSITION}
-              className="inline-flex items-center gap-1.5 font-hand text-xl font-bold uppercase tracking-wider text-black underline decoration-black decoration-2 underline-offset-4 transition-opacity hover:opacity-75"
+              className="inline-flex items-center gap-1.5 font-hand text-xl font-bold uppercase tracking-wider text-[var(--theme-band-amber-text)] underline decoration-[var(--theme-band-amber-text)] decoration-2 underline-offset-4 transition-opacity hover:opacity-75"
             >
               {isPaused ? (
                 <>
@@ -618,8 +633,8 @@ export function SkillsCredentialsSection() {
           </div>
         </div>
 
-        {/* Bottom torn-paper transition into pure white Contact backdrop */}
-        <TornPaperEdge fill="#FFFFFF" position="bottom" />
+        {/* Bottom torn-paper transition into Contact backdrop */}
+        <TornPaperEdge fill="var(--theme-band-paper-bg)" position="bottom" />
       </section>
 
       {/* Patent Architecture & Verification Modal */}
@@ -642,9 +657,9 @@ export function SkillsCredentialsSection() {
               exit={{ opacity: 0, y: 12, scale: 0.97 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border-[3px] border-black bg-white text-black brutal-shadow-lg"
+              className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border-[3px] border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] text-[var(--theme-surface-text)] brutal-shadow-lg"
             >
-              <div className="border-b-[3px] border-black bg-[#14213D] p-6 text-white sm:p-8">
+              <div className="border-b-[3px] border-[var(--theme-border)] bg-[#14213D] p-6 text-white sm:p-8">
                 <motion.button
                   type="button"
                   onClick={() => setActiveDossier(null)}
@@ -674,12 +689,12 @@ export function SkillsCredentialsSection() {
               </div>
 
               <div className="p-6 sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-black bg-[#E5E5E5]/55 px-4 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-[var(--theme-border)] bg-[var(--theme-surface-alt)] px-4 py-3">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#14213D]">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--theme-surface-accent)]">
                       {t.credentials.dossier.filingAuthority}
                     </p>
-                    <p className="text-sm font-semibold text-black">
+                    <p className="text-sm font-semibold text-[var(--theme-surface-text)]">
                       {activeDossier.dossier.filingAuthority}
                     </p>
                   </div>
@@ -694,11 +709,11 @@ export function SkillsCredentialsSection() {
                     whileHover={SPRING_BUTTON_HOVER}
                     whileTap={SPRING_BUTTON_TAP}
                     transition={SPRING_BUTTON_TRANSITION}
-                    className="brutal-btn inline-flex items-center gap-2 border-2 border-black bg-white px-3.5 py-2 font-display text-xs uppercase tracking-wider text-black brutal-shadow-sm"
+                    className="brutal-btn inline-flex items-center gap-2 border-2 border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] px-3.5 py-2 font-display text-xs uppercase tracking-wider text-[var(--theme-surface-text)] brutal-shadow-sm"
                   >
                     {copiedPatentNo ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#14213D]" />
+                        <Check className="h-3.5 w-3.5 text-[var(--theme-surface-accent)]" />
                         <span>
                           {t.credentials.dossier.copied}{' '}
                           {activeDossier.dossier.recordNumber}
@@ -706,7 +721,7 @@ export function SkillsCredentialsSection() {
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3.5 w-3.5 text-[#14213D]" />
+                        <Copy className="h-3.5 w-3.5 text-[var(--theme-surface-accent)]" />
                         <span>
                           {t.credentials.dossier.copyAppNo}{' '}
                           {activeDossier.dossier.recordNumber}
@@ -717,31 +732,31 @@ export function SkillsCredentialsSection() {
                 </div>
 
                 <div className="mt-6">
-                  <h4 className="font-display text-lg uppercase tracking-wider text-[#14213D]">
+                  <h4 className="font-display text-lg uppercase tracking-wider text-[var(--theme-surface-accent)]">
                     {t.credentials.dossier.technicalAbstract}
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-black/85">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--theme-surface-muted)]">
                     {activeDossier.dossier.abstract}
                   </p>
                 </div>
 
                 <div className="mt-6">
-                  <h4 className="font-display text-lg uppercase tracking-wider text-black">
+                  <h4 className="font-display text-lg uppercase tracking-wider text-[var(--theme-surface-text)]">
                     {t.credentials.dossier.hybridArchitecture}
                   </h4>
                   <div className="mt-3 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
                     {activeDossier.dossier.architectureStages.map((stage) => (
                       <div
                         key={stage.step}
-                        className="border-2 border-black bg-white p-4 brutal-shadow-sm"
+                        className="border-2 border-[var(--theme-border)] bg-[var(--theme-surface)] p-4 brutal-shadow-sm"
                       >
                         <span className="inline-block border border-black bg-[#FCA311] px-2 py-0.5 font-display text-xs uppercase tracking-wider text-black">
                           {t.credentials.dossier.step} {stage.step}
                         </span>
-                        <h5 className="mt-2 font-display text-base uppercase leading-tight text-black">
+                        <h5 className="mt-2 font-display text-base uppercase leading-tight text-[var(--theme-surface-text)]">
                           {stage.title}
                         </h5>
-                        <p className="mt-1.5 text-xs leading-relaxed text-black/80">
+                        <p className="mt-1.5 text-xs leading-relaxed text-[var(--theme-surface-muted)]">
                           {stage.detail}
                         </p>
                       </div>
@@ -749,10 +764,10 @@ export function SkillsCredentialsSection() {
                   </div>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t-2 border-dashed border-[#E5E5E5] pt-5">
-                  <p className="text-xs font-medium text-black/70">
+                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t-2 border-dashed border-[var(--theme-divider)] pt-5">
+                  <p className="text-xs font-medium text-[var(--theme-surface-subtle)]">
                     {t.credentials.dossier.verifyHintPrefix}{' '}
-                    <strong className="font-bold text-black">
+                    <strong className="font-bold text-[var(--theme-surface-text)]">
                       {activeDossier.dossier.recordNumber}
                     </strong>{' '}
                     {t.credentials.dossier.verifyHintSuffix}
@@ -765,7 +780,7 @@ export function SkillsCredentialsSection() {
                     whileHover={SPRING_BUTTON_HOVER}
                     whileTap={SPRING_BUTTON_TAP}
                     transition={SPRING_BUTTON_TRANSITION}
-                    className="brutal-btn inline-flex items-center gap-2 border-2 border-black bg-[#14213D] px-5 py-2.5 font-display text-sm uppercase tracking-wider text-[#FCA311] brutal-shadow-sm"
+                    className="brutal-btn inline-flex items-center gap-2 border-2 border-[var(--theme-border)] bg-[#14213D] px-5 py-2.5 font-display text-sm uppercase tracking-wider text-[#FCA311] brutal-shadow-sm"
                   >
                     <span>{t.credentials.dossier.verifyPortalLabel}</span>
                     <ArrowUpRight className="h-4 w-4" />

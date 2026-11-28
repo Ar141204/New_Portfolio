@@ -89,9 +89,25 @@ test('Vercel /api/contact silently accepts honeypot spam submissions', async () 
   assert.equal(mock.getBody().ok, true);
 });
 
+const SMTP_PASS_ENV_KEYS = [
+  'GMAIL_SMTP_APP_PASSWORD',
+  'GMAIL_APP_PASSWORD',
+  'GOOGLE_APP_PASSWORD',
+  'EMAIL_APP_PASSWORD',
+  'APP_PASSWORD',
+  'SMTP_APP_PASSWORD',
+  'SMTP_PASSWORD',
+  'SMTP_PASS',
+  'GMAIL_PASSWORD',
+  'GMAIL_PASS',
+] as const;
+
 test('Vercel /api/contact returns clear 503 guidance when GMAIL_SMTP_APP_PASSWORD is missing', async () => {
-  const prevPass = process.env.GMAIL_SMTP_APP_PASSWORD;
-  delete process.env.GMAIL_SMTP_APP_PASSWORD;
+  const savedEnv = new Map<string, string | undefined>();
+  for (const key of SMTP_PASS_ENV_KEYS) {
+    savedEnv.set(key, process.env[key]);
+    delete process.env[key];
+  }
   try {
     const req = createMockRequest(
       'POST',
@@ -108,9 +124,12 @@ test('Vercel /api/contact returns clear 503 guidance when GMAIL_SMTP_APP_PASSWOR
     assert.equal(mock.getStatus(), 503);
     assert.equal(mock.getBody().ok, false);
     assert.match(String(mock.getBody().error), /GMAIL_SMTP_APP_PASSWORD/);
+    assert.match(String(mock.getBody().error), /Redeploy/);
   } finally {
-    if (prevPass !== undefined) {
-      process.env.GMAIL_SMTP_APP_PASSWORD = prevPass;
+    for (const [key, value] of savedEnv.entries()) {
+      if (value !== undefined) {
+        process.env[key] = value;
+      }
     }
   }
 });

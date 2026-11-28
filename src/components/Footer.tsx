@@ -24,7 +24,7 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-x-clip bg-ink-paper text-white">
-      <TornPaperEdge fill="#FFFFFF" position="top" />
+      <TornPaperEdge fill="var(--theme-band-paper-bg)" position="top" />
 
       <div className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-8 border-b border-white/15 pb-8 md:flex-row md:items-center">
