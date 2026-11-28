@@ -16,8 +16,8 @@ export function MagneticButton({
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
 
-  const springX = useSpring(rawX, { stiffness: 320, damping: 22, mass: 0.4 });
-  const springY = useSpring(rawY, { stiffness: 320, damping: 22, mass: 0.4 });
+  const springX = useSpring(rawX, { stiffness: 220, damping: 22, mass: 0.65 });
+  const springY = useSpring(rawY, { stiffness: 220, damping: 22, mass: 0.65 });
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
     const node = containerRef.current;

@@ -6,16 +6,16 @@ import type { TargetAndTransition, Transition } from 'motion/react';
  */
 export const SPRING_BUTTON_TRANSITION: Transition = {
   type: 'spring',
-  stiffness: 500,
+  stiffness: 300,
   damping: 20,
-  mass: 0.65,
+  mass: 0.85,
 };
 
 export const SPRING_LINK_TRANSITION: Transition = {
   type: 'spring',
-  stiffness: 460,
+  stiffness: 270,
   damping: 18,
-  mass: 0.55,
+  mass: 0.78,
 };
 
 export const SPRING_BUTTON_HOVER: TargetAndTransition = {

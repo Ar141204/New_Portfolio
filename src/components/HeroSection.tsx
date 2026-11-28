@@ -162,7 +162,7 @@ export function HeroSection() {
                   alt="Portrait of Abdul Rahman M, AI Engineer and Full-Stack Developer"
                   draggable={false}
                   onContextMenu={(e) => e.preventDefault()}
-                  className="pointer-events-none h-full w-full select-none object-cover object-[50%_54%] grayscale contrast-125 transition-all duration-500 group-hover:scale-[1.03] group-hover:grayscale-0 group-hover:contrast-105"
+                  className="pointer-events-none h-full w-full select-none object-cover object-[50%_54%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
 

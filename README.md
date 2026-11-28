@@ -56,6 +56,14 @@ See `.env.example`:
 - `GMAIL_SMTP_USER` — Optional sender address override
 - `CONTACT_TO_EMAIL` — Optional recipient address override
 
+## Deploying to Vercel
+
+This project includes Vercel Serverless Functions under `api/` (`/api/contact` and `/api/health`) and `vercel.json` so the contact form works in production on Vercel:
+
+1. Push the repository to GitHub and import it into Vercel.
+2. In Vercel **Project Settings → Environment Variables**, add `GMAIL_SMTP_APP_PASSWORD` (your 16-character Google App Password).
+3. Redeploy so `/api/contact` sends contact form submissions straight to your Gmail inbox.
+
 ## Contact
 
 - **Email:** rahman14122004@gmail.com

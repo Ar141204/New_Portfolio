@@ -69,8 +69,8 @@ function MarqueeTrack({
               }
               whileHover={SPRING_LINK_HOVER}
               whileTap={SPRING_LINK_TAP}
-              transition={SPRING_LINK_TRANSITION}
-              className={`whitespace-nowrap font-display text-xl uppercase tracking-[0.06em] transition-colors duration-150 sm:text-2xl ${
+              transition={{ ...SPRING_LINK_TRANSITION, stiffness: 210, mass: 0.9 }}
+              className={`whitespace-nowrap font-display text-xl uppercase tracking-[0.06em] transition-colors duration-300 sm:text-2xl ${
                 isObsidian
                   ? isHighlighted
                     ? 'text-[#FCA311] underline decoration-[#FCA311] decoration-2 underline-offset-4'
